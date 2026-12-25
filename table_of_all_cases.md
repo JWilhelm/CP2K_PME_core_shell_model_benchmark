@@ -1,6 +1,6 @@
 ### Energy, forces and stress tensor: largest difference between PME and SPME
 
-| System | energy, master | energy, charges_only | energy, pull_request | forces, master | forces, charges_only | forces, pull_request | stress (bar), pull_request |
+| System | energy, master | energy, charges_only | energy, full_implementation | forces, master | forces, charges_only | forces, full_implementation | stress (bar), full_implementation |
 |---|---|---|---|---|---|---|---|
 | Cr2O3_30_atoms | crash | 7.1E-15 | 7.1E-15 | crash | 4.5E-05 | 1.0E-13 | 0.0E+00 |
 | H2O_dimer | crash | 1.0E-13 | 1.0E-13 | crash | 2.7E-03 | 1.0E-12 | 1.0E-09 |
@@ -17,7 +17,7 @@
 
 ### Real-space grid distributed over two MPI ranks (Ewald parameter 1.2 1/Angstrom; cells that are too small keep the replicated grid): largest difference from PME on one rank with this pull request
 
-| System | grid | energy, master | energy, charges_only | energy, pull_request | forces, master | forces, charges_only | forces, pull_request |
+| System | grid | energy, master | energy, charges_only | energy, full_implementation | forces, master | forces, charges_only | forces, full_implementation |
 |---|---|---|---|---|---|---|---|
 | Cr2O3_30_atoms | distributed | crash | 6.7E-01 | 7.1E-15 | crash | 1.2E-02 | 0.0E+00 |
 | H2O_dimer | distributed | crash | 1.6E+00 | 0.0E+00 | crash | 1.0E-01 | 0.0E+00 |
@@ -51,7 +51,7 @@
 
 ### Atomic energies with PME: difference between their sum and the total energy, and largest difference from SPME
 
-| System | sum, master | sum, charges_only | sum, pull_request | single atoms, pull_request |
+| System | sum, master | sum, charges_only | sum, full_implementation | single atoms, full_implementation |
 |---|---|---|---|---|
 | Cr2O3_30_atoms | crash | 7.0E-03 | 2.0E-13 | 0.0E+00 |
 | H2O_dimer | crash | 4.6E-03 | 0.0E+00 | 0.0E+00 |

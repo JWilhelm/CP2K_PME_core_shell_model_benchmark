@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables of all test cases. Usage: table.py <folder with master, charges_only, pull_request>. SPME is the reference, energies in Ha, forces in Ha/bohr."""
+"""Tables of all test cases. Usage: table.py <folder with master, charges_only, full_implementation>. SPME is the reference, energies in Ha, forces in Ha/bohr."""
 import os, re, sys
 O, STEP = sys.argv[1], 0.002 / 0.529177210903
 def read(tag, system, run):
@@ -27,7 +27,7 @@ def compare(d, r, what):
     if what == "energy": return abs(d["energy"] - r["energy"])
     return forces(d, r) if what == "forces" else diff(d["stress"], r["stress"])
 def ewald_forces(system, r):  # the Ewald run has cores and shells as atoms of their own
-    e = read("pull_request", system, "ewald")
+    e = read("full_implementation", system, "ewald")
     if e is None: return None, None
     n, worst = 0, 0.0
     for i in sorted(r["atom"]):
@@ -35,35 +35,35 @@ def ewald_forces(system, r):  # the Ewald run has cores and shells as atoms of t
         for p in parts:
             n += 1; worst = max(worst, max(abs(x - y) for x, y in zip(e["atom"][n], r[p][i])))
     return abs(e["energy"] - r["energy"]), worst
-S = sorted(os.listdir(f"{O}/pull_request")); T = ("master", "charges_only", "pull_request")
+S = sorted(os.listdir(f"{O}/full_implementation")); T = ("master", "charges_only", "full_implementation")
 print("### Energy, forces and stress tensor: largest difference between PME and SPME\n")
-print("| System | " + " | ".join(f"{q}, {t}" for q in ("energy", "forces") for t in T) + " | stress (bar), pull_request |\n|" + "---|" * 8)
+print("| System | " + " | ".join(f"{q}, {t}" for q in ("energy", "forces") for t in T) + " | stress (bar), full_implementation |\n|" + "---|" * 8)
 for s in S:
-    r = read("pull_request", s, "spme"); d = {t: read(t, s, "pme") for t in T}
-    print(f"| {s} | " + " | ".join(fmt(compare(d[t], r, q)) for q in ("energy", "forces") for t in T) + f" | {fmt(compare(d['pull_request'], r, 'stress'))} |")
+    r = read("full_implementation", s, "spme"); d = {t: read(t, s, "pme") for t in T}
+    print(f"| {s} | " + " | ".join(fmt(compare(d[t], r, q)) for q in ("energy", "forces") for t in T) + f" | {fmt(compare(d['full_implementation'], r, 'stress'))} |")
 print("\n### Real-space grid distributed over two MPI ranks (Ewald parameter 1.2 1/Angstrom; cells that are too small keep the replicated grid): largest difference from PME on one rank with this pull request\n")
 print("| System | grid | " + " | ".join(f"{q}, {t}" for q in ("energy", "forces") for t in T) + " |\n|" + "---|" * 8)
 for s in S:
-    r = read("pull_request", s, "pme_narrow_one_rank"); d = {t: read(t, s, "pme_narrow_distributed") for t in T}
-    t = open(f"{O}/pull_request/{s}/pme_narrow_distributed/run.out").read()
+    r = read("full_implementation", s, "pme_narrow_one_rank"); d = {t: read(t, s, "pme_narrow_distributed") for t in T}
+    t = open(f"{O}/full_implementation/{s}/pme_narrow_distributed/run.out").read()
     print(f"| {s} | {'distributed' if 'Real space distribution over' in t else 'replicated'} | " + " | ".join(fmt(compare(d[t], r, q)) for q in ("energy", "forces") for t in T) + " |")
 print("\n### PME with the pull request against references that do not use SPME\n")
 print("| System | energy, plain Ewald | forces, plain Ewald | force on a core, finite differences | force on a shell, finite differences | virial, finite differences | the same for SPME |\n|" + "---|" * 7)
 for s in S:
-    r = read("pull_request", s, "pme"); e, f = ewald_forces(s, r); row = [e, f] if e is not None else ["not run"] * 2
-    moved = f"{O}/pull_request/{s}/pme_moved"; a = int(re.match(r"atom(\d+)_", sorted(os.listdir(moved))[0]).group(1))
+    r = read("full_implementation", s, "pme"); e, f = ewald_forces(s, r); row = [e, f] if e is not None else ["not run"] * 2
+    moved = f"{O}/full_implementation/{s}/pme_moved"; a = int(re.match(r"atom(\d+)_", sorted(os.listdir(moved))[0]).group(1))
     for part in ("core", "shell"):
-        E = lambda x, g: read("pull_request", s, f"pme_moved/atom{a}_{part}_{x}{g}")["energy"]
+        E = lambda x, g: read("full_implementation", s, f"pme_moved/atom{a}_{part}_{x}{g}")["energy"]
         row.append(max(abs(-(E(x, "+") - E(x, "-")) / (2 * STEP) - r[part][a][i]) for i, x in enumerate("xyz")))
     for kind in ("pme", "spme"):
-        t = open(f"{O}/pull_request/{s}/{kind}_stress_finite_differences/run.out", errors="replace").read()
+        t = open(f"{O}/full_implementation/{s}/{kind}_stress_finite_differences/run.out", errors="replace").read()
         v = re.search(r"DEBUG\| Difference pv_virial.*?\n(.*?)DEBUG\| Sum", t, re.S).group(1)
         row.append(max(abs(float(x)) for x in re.findall(r"-?\d+\.\d+", v)))
     print(f"| {s} | " + " | ".join(fmt(x) for x in row) + " |")
 print("\n### Atomic energies with PME: difference between their sum and the total energy, and largest difference from SPME\n")
-print("| System | " + " | ".join(f"sum, {t}" for t in T) + " | single atoms, pull_request |\n|" + "---|" * 5)
+print("| System | " + " | ".join(f"sum, {t}" for t in T) + " | single atoms, full_implementation |\n|" + "---|" * 5)
 for s in S:
-    r = read("pull_request", s, "spme_atomic_energies"); row = []
+    r = read("full_implementation", s, "spme_atomic_energies"); row = []
     for t in T:
         d = read(t, s, "pme_atomic_energies"); row.append("crash" if d is None else abs(d["sum"] - d["total"]) if "sum" in d else "?")
     print(f"| {s} | " + " | ".join(map(fmt, row)) + f" | {fmt(diff(d['atomic'], r['atomic']) if d and 'atomic' in d else '?')} |")

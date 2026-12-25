@@ -1,6 +1,12 @@
 # Particle-mesh Ewald (PME) with the core-shell model of polarisable force fields in CP2K
 
-Test cases for a CP2K pull request. In the core-shell model an ion consists of two charged particles, a core and an extra particle, joined by a spring. With `EWALD_TYPE PME` and this model, `src/pme.F` had four errors:
+Test cases for the CP2K pull request [cp2k/cp2k#7434](https://github.com/cp2k/cp2k/pull/7434).
+
+**What the pull request does:** `EWALD_TYPE PME` with the core-shell model crashes in every run of the current CP2K master. CP2K now stops with the message "PME is not implemented with the core-shell model, use EWALD_TYPE SPME." SPME supports this model and is the recommended method. `abort_of_the_pull_request.md` shows the result for all 12 systems, `outputs/pull_request/` the outputs, `pull_request.patch` the change.
+
+**What else is here:** a complete implementation for PME (`full_implementation_not_used.patch`). It agrees with SPME in all systems, but is not part of the pull request, because SPME does the same. The rest of this page describes it.
+
+In the core-shell model an ion consists of two charged particles, a core and an extra particle, joined by a spring. With `EWALD_TYPE PME` and this model, `src/pme.F` had four errors:
 
 1. The charges of the extra particles were added to a grid that is not allocated at this point, and not to the charge density. Every run crashes.
 2. PME treats the particles in pairs. The force on the second core of a pair was calculated with the charge of the first one.
@@ -11,7 +17,7 @@ Errors 2 to 4 only become visible when error 1 is fixed. The tables therefore ha
 
 - `master`: CP2K master of 25 December 2026 (commit e10e6d6),
 - `charges_only`: the same with only error 1 fixed,
-- `pull_request`: the same with `fix.patch`.
+- `full_implementation`: the same with `full_implementation_not_used.patch`.
 
 `table_of_all_cases.md` has all results. No case was removed.
 
@@ -32,7 +38,7 @@ For each case (`inputs/<case>/`):
 
 - **PME against plain Ewald**: 3E-6 to 9E-4 Ha. This is the error of the plain Ewald runs, not of PME: CP2K uses a polynomial with an error of about 1E-7 for the error function, and here it is divided by the very short distance between core and extra particle. `scripts/independent_ewald_sum_U_ion.py` calculates the U ion without CP2K: -0.395767634 Ha; PME gives -0.395767632 Ha, plain Ewald in CP2K -0.395746769 Ha. The run for 768 atoms stops ("Geometry check failed due to close atomic contacts"), because a core and its extra particle are too close for two atoms.
 - **Stress of large sheared cells**: up to 1.5E-3 Ha from finite differences, with SPME exactly as with PME. The analytical stress of PME and SPME agrees within 3E-5 bar.
-- **Another error, not part of this pull request**: in cells that are not orthorhombic and have different numbers of grid points along the three axes, PME is less accurate also for ions without extra particles (ZrO₂, 96 atoms, Ewald parameter 1.2 Å⁻¹: 4E-3 Ha). The distributed runs are therefore compared with PME on one rank and the same Ewald parameter.
+- **Another error, corrected in the same pull request**: in cells that are not orthorhombic and have different numbers of grid points along the three axes, PME is less accurate also for ions without extra particles (ZrO₂, 96 atoms, Ewald parameter 1.2 Å⁻¹: 4E-3 Ha; test cases: [CP2K_PME_monoclinic_triclinic_benchmark](https://github.com/JWilhelm/CP2K_PME_monoclinic_triclinic_benchmark)). The distributed runs are therefore compared with PME on one rank and the same Ewald parameter.
 
 ## Files
 

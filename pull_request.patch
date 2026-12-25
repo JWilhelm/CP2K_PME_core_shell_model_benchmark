@@ -1,0 +1,143 @@
+diff --git a/src/fist_force.F b/src/fist_force.F
+index 0821902..cc1bd50 100644
+--- a/src/fist_force.F
++++ b/src/fist_force.F
+@@ -403,20 +403,7 @@ CONTAINS
+             CASE (do_ewald_pme)
+                ! Parallelisation over grids --> allocate all atoms
+                IF (shell_present) THEN
+-                  ! Check if an array of chagres was provided and in case abort due to lack of implementation
+-                  IF (ASSOCIATED(fist_nonbond_env%charges)) THEN
+-                     CPABORT("Core-Shell and array charges not implemented!")
+-                  END IF
+-                  IF (do_multipoles) THEN
+-                     CPABORT("Multipole Ewald and CORE-SHELL not yet implemented within a PME scheme!")
+-                  ELSE
+-                     CALL pme_evaluate(ewald_env, ewald_pw, cell, particle_set, vg_coulomb, fg_coulomb, &
+-                                       pv_g, shell_particle_set=shell_particle_set, core_particle_set=core_particle_set, &
+-                                       fgshell_coulomb=fgshell_coulomb, fgcore_coulomb=fgcore_coulomb, use_virial=use_virial, &
+-                                       atprop=atprop_env)
+-                     CALL para_env%sum(fgshell_coulomb)
+-                     CALL para_env%sum(fgcore_coulomb)
+-                  END IF
++                  CPABORT("PME is not implemented with the core-shell model, use EWALD_TYPE SPME.")
+                ELSE
+                   IF (do_multipoles) THEN
+                      CPABORT("Multipole Ewald not yet implemented within a PME scheme!")
+diff --git a/src/pw/dgs.F b/src/pw/dgs.F
+index 940379b..71dcdf0 100644
+--- a/src/pw/dgs.F
++++ b/src/pw/dgs.F
+@@ -291,7 +291,7 @@ CONTAINS
+       INTEGER                                            :: i
+ 
+       DO i = 1, 3
+-         unit_cell_hmat(:, i) = cell_hmat(:, i)/REAL(npts(:), KIND=dp)
++         unit_cell_hmat(:, i) = cell_hmat(:, i)/REAL(npts(i), KIND=dp)
+       END DO
+ 
+    END SUBROUTINE dg_find_basis
+diff --git a/tests/Fist/regtest-6/TEST_FILES.toml b/tests/Fist/regtest-6/TEST_FILES.toml
+index 912baa0..81c78b5 100644
+--- a/tests/Fist/regtest-6/TEST_FILES.toml
++++ b/tests/Fist/regtest-6/TEST_FILES.toml
+@@ -4,6 +4,11 @@
+ "water_3_ddist.inp"         = [{matcher = "M002", tol = 1.0E-14, ref = 0.124331490580E-01}]
+ # distributed grid for spme/pme
+ "JAC_distr.inp"             = [{matcher = "M002", tol = 1.0E-14, ref = -123.353543684}]
++# PME in a monoclinic cell with different numbers of grid points along A and C
++"zro2_monoclinic_pme.inp"   = [
++  {matcher = "M011", tol = 1.0E-12, ref = -31.964359384385524},
++  {matcher = "M031", tol = 1.0E-09, ref = -1.70295389467E+05},
++]
+ # Central Force Water test (Nir)
+ "cf_genpot.inp"             = [{matcher = "M002", tol = 1.0E-14, ref = -0.437747928494E+00}]
+ # Tersoff potential test
+diff --git a/tests/Fist/regtest-6/zro2_monoclinic_pme.inp b/tests/Fist/regtest-6/zro2_monoclinic_pme.inp
+new file mode 100644
+index 0000000..c10c4a6
+--- /dev/null
++++ b/tests/Fist/regtest-6/zro2_monoclinic_pme.inp
+@@ -0,0 +1,82 @@
++&GLOBAL
++  PRINT_LEVEL LOW
++  PROJECT zro2_monoclinic_pme
++  RUN_TYPE ENERGY_FORCE
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD FIST
++  STRESS_TENSOR ANALYTICAL
++  &MM
++    &FORCEFIELD
++      &CHARGE
++        ATOM O
++        CHARGE -2.0
++      &END CHARGE
++      &CHARGE
++        ATOM Zr
++        CHARGE 4.0
++      &END CHARGE
++      &NONBONDED
++        &WILLIAMS
++          A [eV] 22764.30
++          ATOMS O O
++          B [angstrom^-1] 1/0.1490
++          C [eV*angstrom^6] 27.890
++          RCUT [angstrom] 5.0
++        &END WILLIAMS
++        &WILLIAMS
++          A [eV] 985.869
++          ATOMS O Zr
++          B [angstrom^-1] 1/0.3760
++          C [eV*angstrom^6] 0.0
++          RCUT [angstrom] 5.0
++        &END WILLIAMS
++        &WILLIAMS
++          A [eV] 0.0
++          ATOMS Zr Zr
++          B [angstrom^-1] 0.0
++          C [eV*angstrom^6] 0.0
++          RCUT [angstrom] 5.0
++        &END WILLIAMS
++      &END NONBONDED
++    &END FORCEFIELD
++    &POISSON
++      # C has a component along x, and the PME grid has more points along C than along A
++      &EWALD
++        ALPHA [angstrom^-1] 1.2
++        EWALD_TYPE PME
++        NS_MAX 25
++      &END EWALD
++    &END POISSON
++  &END MM
++  &PRINT
++    &STRESS_TENSOR ON
++    &END STRESS_TENSOR
++  &END PRINT
++  &SUBSYS
++    &CELL
++      ABC 5.21 5.26 5.37
++      ALPHA_BETA_GAMMA 90.0 80.53 90.0
++      MULTIPLE_UNIT_CELL 1 1 2
++    &END CELL
++    &COORD
++      SCALED
++      Zr 0.000 0.00 0.00
++      Zr 0.000 0.50 0.50
++      Zr 0.500 0.50 0.00
++      Zr 0.500 0.00 0.50
++      O 0.200 0.22 0.21
++      O 0.800 0.72 0.29
++      O 0.800 0.78 0.79
++      O 0.200 0.28 0.71
++      O 0.288 0.75 0.21
++      O 0.712 0.25 0.29
++      O 0.712 0.25 0.79
++      O 0.288 0.75 0.71
++    &END COORD
++    &TOPOLOGY
++      MULTIPLE_UNIT_CELL 1 1 2
++    &END TOPOLOGY
++  &END SUBSYS
++&END FORCE_EVAL

@@ -18,10 +18,10 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 19:01:43.021
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 21:40:49.579
  ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
  **    ****   ******    PROGRAM STARTED BY                              user
- ***** **    ** ** **   PROGRAM PROCESS ID                               1932218
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2324350
   **** **  *******  **  PROGRAM STARTED IN /scratch/...
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
@@ -29,7 +29,7 @@
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-25 19:01:00
+ CP2K| Program compiled at                                   2026-12-25 21:34:18
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -67,12 +67,12 @@
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
  MEMORY| MemTotal            527666912     527666912     527666912     527666912
- MEMORY| MemFree             386683816     386683816     386683816     386683816
- MEMORY| Buffers                677224        677224        677224        677224
- MEMORY| Cached               30649288      30649288      30649288      30649288
- MEMORY| Slab                 17356780      17356780      17356780      17356780
- MEMORY| SReclaimable          8483316       8483316       8483316       8483316
- MEMORY| MemLikelyFree       420271520     420271520     420271520     420271520
+ MEMORY| MemFree             457587424     457587424     457587424     457587424
+ MEMORY| Buffers                699052        699052        699052        699052
+ MEMORY| Cached               30816176      30816176      30816176      30816176
+ MEMORY| Slab                 17355452      17355452      17355452      17355452
+ MEMORY| SReclaimable          8511532       8511532       8511532       8511532
+ MEMORY| MemLikelyFree       491390824     491390824     491390824     491390824
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -228,11 +228,11 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                              8     0.000     0.000     0.068     0.068
- 3d_local                             4     0.000     0.000     0.068     0.068
- 3d_l_bw_i_64_64_64                   3     0.057     0.057     0.057     0.057
- 3d_l_fw_i_64_64_64                   1     0.011     0.011     0.011     0.011
- register_3d_local                    4     0.000     0.000     0.001     0.001
+ library                              8     0.000     0.000     0.042     0.042
+ 3d_local                             4     0.000     0.000     0.042     0.042
+ 3d_l_bw_i_64_64_64                   3     0.031     0.031     0.031     0.031
+ 3d_l_fw_i_64_64_64                   1     0.010     0.010     0.010     0.010
+ register_3d_local                    4     0.000     0.000     0.000     0.000
  register_3d_l_fw_i_64_64_64          1     0.000     0.000     0.000     0.000
  register_3d_l_bw_i_64_64_64          1     0.000     0.000     0.000     0.000
  register_3d_l_fw_o_64_64_64          1     0.000     0.000     0.000     0.000
@@ -248,7 +248,7 @@
  Host                                                  4           8           8
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                 176
+ MEMORY| Estimated peak process memory [MiB]                                 175
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -334,38 +334,37 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.009    0.009    0.141    0.141
- fist_calc_energy_force               1  2.0    0.000    0.000    0.111    0.111
- spme_evaluate                        1  3.0    0.000    0.000    0.110    0.110
- fft_wrap_pw1pw2                      4  4.0    0.000    0.000    0.085    0.085
- fft_wrap_pw1pw2_60                   4  5.0    0.000    0.000    0.085    0.085
- fft3d_s                              4  6.0    0.068    0.068    0.068    0.068
- fist_create_force_env                1  2.0    0.000    0.000    0.022    0.022
- fist_init                            1  3.0    0.000    0.000    0.022    0.022
- fist_init_subsys                     1  4.0    0.000    0.000    0.013    0.013
- ewald_pw_init                        1  5.0    0.000    0.000    0.012    0.012
- pw_grid_create_extended              1  6.0    0.000    0.000    0.012    0.012
- pw_grid_setup_internal               1  7.0    0.001    0.001    0.011    0.011
- pw_poisson_solve                     1  4.0    0.000    0.000    0.009    0.009
- pw_grid_sort                         1  8.0    0.005    0.005    0.008    0.008
- pw_poisson_set                       3  5.3    0.003    0.003    0.008    0.008
- transfer_pw2rs                       3  4.0    0.000    0.000    0.007    0.007
- transfer_pw2rs_60                    3  5.0    0.007    0.007    0.007    0.007
- pw_scatter_s                         3  6.0    0.006    0.006    0.006    0.006
- pw_copy_from_array                   3  6.0    0.006    0.006    0.006    0.006
- topology_control                     1  4.0    0.000    0.000    0.005    0.005
- connectivity_control                 1  5.0    0.000    0.000    0.005    0.005
- pw_copy                              5  5.6    0.004    0.004    0.004    0.004
- read_topology_psf                    1  6.0    0.003    0.003    0.004    0.004
- sort_shells                          1  9.0    0.003    0.003    0.003    0.003
- force_field_control                  1  4.0    0.000    0.000    0.003    0.003
+ CP2K                                 1  1.0    0.005    0.005    0.076    0.076
+ fist_calc_energy_force               1  2.0    0.000    0.000    0.057    0.057
+ spme_evaluate                        1  3.0    0.000    0.000    0.057    0.057
+ fft_wrap_pw1pw2                      4  4.0    0.000    0.000    0.045    0.045
+ fft_wrap_pw1pw2_60                   4  5.0    0.000    0.000    0.045    0.045
+ fft3d_s                              4  6.0    0.042    0.042    0.042    0.042
+ fist_create_force_env                1  2.0    0.000    0.000    0.014    0.014
+ fist_init                            1  3.0    0.000    0.000    0.014    0.014
+ fist_init_subsys                     1  4.0    0.000    0.000    0.009    0.009
+ ewald_pw_init                        1  5.0    0.000    0.000    0.009    0.009
+ pw_grid_create_extended              1  6.0    0.000    0.000    0.009    0.009
+ pw_grid_setup_internal               1  7.0    0.001    0.001    0.008    0.008
+ pw_grid_sort                         1  8.0    0.004    0.004    0.006    0.006
+ pw_poisson_solve                     1  4.0    0.000    0.000    0.005    0.005
+ pw_poisson_set                       3  5.3    0.002    0.002    0.004    0.004
+ topology_control                     1  4.0    0.000    0.000    0.003    0.003
+ transfer_pw2rs                       3  4.0    0.000    0.000    0.003    0.003
+ transfer_pw2rs_60                    3  5.0    0.003    0.003    0.003    0.003
+ connectivity_control                 1  5.0    0.000    0.000    0.003    0.003
+ read_topology_psf                    1  6.0    0.002    0.002    0.003    0.003
+ pw_copy                              5  5.6    0.002    0.002    0.002    0.002
+ sort_shells                          1  9.0    0.002    0.002    0.002    0.002
+ force_field_control                  1  4.0    0.000    0.000    0.002    0.002
+ force_field_pack                     1  5.0    0.000    0.000    0.002    0.002
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 4
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 19:01:43.582
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 21:40:49.879
  ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
  **    ****   ******    PROGRAM RAN BY                                  user
- ***** **    ** ** **   PROGRAM PROCESS ID                               1932218
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2324350
   **** **  *******  **  PROGRAM STOPPED IN /scratch/...

@@ -18,10 +18,10 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 19:01:42.892
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 21:40:49.581
  ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
  **    ****   ******    PROGRAM STARTED BY                              user
- ***** **    ** ** **   PROGRAM PROCESS ID                               1932158
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2324351
   **** **  *******  **  PROGRAM STARTED IN /scratch/...
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
@@ -29,7 +29,7 @@
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-25 19:01:00
+ CP2K| Program compiled at                                   2026-12-25 21:34:18
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -67,12 +67,12 @@
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
  MEMORY| MemTotal            527666912     527666912     527666912     527666912
- MEMORY| MemFree             387826692     387826692     387826692     387826692
- MEMORY| Buffers                677224        677224        677224        677224
- MEMORY| Cached               30661376      30661376      30661376      30661376
- MEMORY| Slab                 17356152      17356152      17356152      17356152
- MEMORY| SReclaimable          8483264       8483264       8483264       8483264
- MEMORY| MemLikelyFree       421425888     421425888     421425888     421425888
+ MEMORY| MemFree             457582888     457582888     457582888     457582888
+ MEMORY| Buffers                699052        699052        699052        699052
+ MEMORY| Cached               30816176      30816176      30816176      30816176
+ MEMORY| Slab                 17355708      17355708      17355708      17355708
+ MEMORY| SReclaimable          8511532       8511532       8511532       8511532
+ MEMORY| MemLikelyFree       491386288     491386288     491386288     491386288
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -169,220 +169,19 @@
  RS_GRID|   Bounds   2            -22      22                Points:          45
  RS_GRID|   Bounds   3            -22      22                Points:          45
 
- ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            1.203981713122761
-
- FORCES| Atomic forces [hartree/bohr]
- FORCES|   Atom     x                 y                 z                 |f|
- FORCES|      1 -1.0652471464E-02 -9.0233869856E-03  2.0527225833E-04   1.3962048477E-02
- FORCES|      2  0.0000000000E+00  0.0000000000E+00  0.0000000000E+00   0.0000000000E+00
- FORCES|      3  0.0000000000E+00  0.0000000000E+00  0.0000000000E+00   0.0000000000E+00
- FORCES| Sum    -1.0652471464E-02 -9.0233869856E-03  2.0527225833E-04
- FORCES| Total atomic force                                             1.3962048477E-02
-
- FORCES| Core particle forces [hartree/bohr]
- FORCES|   Atom     x                 y                 z                 |f|
- FORCES|      2  6.2685035792E-02 -6.6814725119E-02  3.3314151965E-02   9.7485660105E-02
- FORCES|      3 -1.0440288800E-02  1.4049748567E-02 -3.3851129611E-02   3.8108975858E-02
- FORCES| Sum     5.2244746992E-02 -5.2764976552E-02 -5.3697764561E-04
- FORCES| Total core particle force                                      7.4255940394E-02
-
- FORCES| Shell particle forces [hartree/bohr]
- FORCES|   Atom     x                 y                 z                 |f|
- FORCES|      2 -6.3774825855E-01  6.2460323814E-01 -2.1236278553E-02   8.9291826384E-01
- FORCES|      3  5.9615598302E-01 -5.6281487460E-01  2.1567983940E-02   8.2013884013E-01
- FORCES| Sum    -4.1592275528E-02  6.1788363538E-02  3.3170538728E-04
- FORCES| Total shell particle force                                     7.4483751790E-02
-
- FORCES| Grand total force [hartree/bohr]                               3.3019522678E-16
-
- STRESS| Analytical stress tensor [bar]
- STRESS|                        x                   y                   z
- STRESS|      x        8.38403231905E+04  -8.03157725695E+04  -1.75754546923E+03
- STRESS|      y       -8.03157725695E+04   7.64587732002E+04   1.62899693643E+03
- STRESS|      z       -1.75754546923E+03   1.62899693643E+03   4.00757033690E+02
- STRESS| 1/3 Trace                                             5.35666178081E+04
- STRESS| Determinant                                          -1.49144444785E+10
-
- STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
- STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -2.53065903259E+02   3.66999932727E+02   1.60585919395E+05
- STRESS|      x           0.690149038440     -0.029249379883      0.723075914768
- STRESS|      y           0.721341216901     -0.052242980123     -0.690606631758
- STRESS|      z           0.057975456365      0.998205963118     -0.014956659219
-
- -------------------------------------------------------------------------------
- -                                                                             -
- -                                DBCSR STATISTICS                             -
- -                                                                             -
- -------------------------------------------------------------------------------
- COUNTER                                    TOTAL       BLAS       SMM       ACC
- flops inhomo. stacks                           0       0.0%      0.0%      0.0%
- flops total                         0.000000E+00       0.0%      0.0%      0.0%
- flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
- matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
- matmuls total                                  0       0.0%      0.0%      0.0%
- number of processed stacks                     0       0.0%      0.0%      0.0%
- average stack size                                     0.0       0.0       0.0
- marketing flops                     0.000000E+00
- -------------------------------------------------------------------------------
- -                                                                             -
- -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
- -                                                                             -
- -------------------------------------------------------------------------------
- ROUTINE             CALLS      AVE VOLUME [Bytes]
- MP_Bcast                1                     12.
- MP_Allreduce           19                     21.
- -------------------------------------------------------------------------------
- -------------------------------------------------------------------------------
- -                                                                             -
- -                             FFT TIMING REPORT                               -
- -                                                                             -
- -------------------------------------------------------------------------------
- ROUTINE                          CALLS           SELF TIME          TOTAL TIME
-                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                             15     0.000     0.000     0.017     0.017
- 3d_local                            11     0.000     0.000     0.013     0.013
- 3d_l_bw_i_45_45_45                  10     0.012     0.012     0.012     0.012
- register_3d_local                    4     0.000     0.000     0.003     0.003
- register_3d_l_fw_i_45_45_45          1     0.002     0.002     0.002     0.002
- register_3d_l_bw_i_45_45_45          1     0.001     0.001     0.001     0.001
- 3d_l_fw_i_45_45_45                   1     0.001     0.001     0.001     0.001
- register_3d_l_fw_o_45_45_45          1     0.000     0.000     0.000     0.000
- register_3d_l_bw_o_45_45_45          1     0.000     0.000     0.000     0.000
- -------------------------------------------------------------------------------
-
- -------------------------------------------------------------------------------
- -                                                                             -
- -                          OFFLOAD MEMPOOL STATISTICS                         -
- -                                                                             -
- -------------------------------------------------------------------------------
- Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
- Host                                                  4           3           3
- -------------------------------------------------------------------------------
-
- MEMORY| Estimated peak process memory [MiB]                                 163
-
- -------------------------------------------------------------------------------
- -                                                                             -
- -                         MESSAGE PASSING PERFORMANCE                         -
- -                                                                             -
- -------------------------------------------------------------------------------
-
- ROUTINE             CALLS      AVE VOLUME [Bytes]
- MP_Group                2
- MP_Allreduce           40                     20.
- MP_Sync                 1
- -------------------------------------------------------------------------------
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/    PME is not implemented with the core-shell model, use EWALD_TYPE  *
+ *    |                                    SPME.                               *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                                        fist_force.F:406 *
+ *******************************************************************************
 
 
- -------------------------------------------------------------------------------
- -                                                                             -
- -                           R E F E R E N C E S                               -
- -                                                                             -
- -------------------------------------------------------------------------------
- 
- CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
- CP2K is freely available from https://www.cp2k.org/ .
- 
- M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
- M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
- Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
- R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
- M. Krack, J. Hutter, T. D. Kühne.
- J. Phys. Chem. B 130, 1237-1310 (2026).
- The CP2K Program Package Made Simple.
- https://doi.org/10.1021/acs.jpcb.5c05851
+ ===== Routine Calling Stack ===== 
 
- T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
- Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
- Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
- Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
- Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
- Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
- J. VandeVondele, M. Krack, J. Hutter.
- J. Chem. Phys. 152, 194103 (2020).
- CP2K: An electronic structure and molecular dynamics software package - 
- Quickstep: Efficient and accurate electronic structure calculations.
- https://doi.org/10.1063/5.0007045
-
- O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
- Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
- GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
- Functional Theory.
- https://doi.org/10.1002/9781118670712.ch8
-
- U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
- Parallel Comput. 40, 47-58 (2014).
- Sparse matrix multiplication: The distributed block-compressed sparse row 
- library.
- https://doi.org/10.1016/j.parco.2014.03.012
-
- F. Devynck, M. Iannuzzi, M. Krack.
- Phys. Rev. B 85, 184103 (2012).
- Frenkel pair recombinations in UO2: Importance of explicit description of 
- polarizability in core-shell molecular dynamics simulations.
- https://doi.org/10.1103/PhysRevB.85.184103
-
- T. Darden, D. York, L. Pedersen.
- J. Chem. Phys. 98, 10089-10092 (1993).
- Particle mesh Ewald: An N log(N) method for Ewald sums in large systems.
- https://doi.org/10.1063/1.464397
-
- P. J. Mitchell, D. Fincham.
- J. Phys. Condens. Matter 5, 1031 (1993).
- Shell model simulations by adiabatic dynamics.
- https://doi.org/10.1088/0953-8984/5/8/006
-
- B. G. Dick, A. W. Overhauser.
- Phys. Rev. 112, 90 (1958).
- Theory of the Dielectric Constants of Alkali Halide Crystals.
- https://doi.org/10.1103/PhysRev.112.90
-
-
- -------------------------------------------------------------------------------
- -                                                                             -
- -                                T I M I N G                                  -
- -                                                                             -
- -------------------------------------------------------------------------------
- SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
-                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.009    0.009    0.067    0.067
- fist_calc_energy_force               1  2.0    0.000    0.000    0.033    0.033
- pme_evaluate                         1  3.0    0.005    0.005    0.033    0.033
- fist_create_force_env                1  2.0    0.000    0.000    0.025    0.025
- fist_init                            1  3.0    0.001    0.001    0.025    0.025
- fft3d_s                             11  5.1    0.013    0.013    0.017    0.017
- fist_init_subsys                     1  4.0    0.002    0.002    0.015    0.015
- ewald_pw_init                        1  5.0    0.000    0.000    0.012    0.012
- pw_grid_create_extended              2  6.0    0.000    0.000    0.012    0.012
- pw_grid_setup_internal               2  7.0    0.001    0.001    0.011    0.011
- pw_grid_sort                         2  8.0    0.006    0.006    0.009    0.009
- fft_wrap_pw1pw2                      5  4.4    0.000    0.000    0.009    0.009
- fft_wrap_pw1pw2_30                   5  5.4    0.000    0.000    0.009    0.009
- pw_poisson_solve                     1  4.0    0.000    0.000    0.006    0.006
- topology_control                     1  4.0    0.000    0.000    0.006    0.006
- connectivity_control                 1  5.0    0.000    0.000    0.005    0.005
- read_topology_psf                    1  6.0    0.003    0.003    0.005    0.005
- get_fft_scratch                     11  5.6    0.003    0.003    0.003    0.003
- sort_shells                          2  9.0    0.003    0.003    0.003    0.003
- force_field_control                  1  4.0    0.000    0.000    0.003    0.003
- force_field_pack                     1  5.0    0.000    0.000    0.003    0.003
- pw_zero                              7  4.1    0.002    0.002    0.002    0.002
- force_field_pack_splines             2  6.0    0.000    0.000    0.002    0.002
- spline_nonbond_control               2  7.0    0.002    0.002    0.002    0.002
- transfer_pw2rs                       3  4.0    0.000    0.000    0.002    0.002
- transfer_pw2rs_30                    3  5.0    0.002    0.002    0.002    0.002
- pw_grid_assign                       2  8.0    0.002    0.002    0.002    0.002
- parser_read_line                    13  7.0    0.000    0.000    0.002    0.002
- parser_read_line_low                 1  8.0    0.002    0.002    0.002    0.002
- pw_poisson_set                       3  5.3    0.001    0.001    0.001    0.001
- -------------------------------------------------------------------------------
-
- The number of warnings for this run is : 4
- 
- -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 19:01:43.273
- ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
- **    ****   ******    PROGRAM RAN BY                                  user
- ***** **    ** ** **   PROGRAM PROCESS ID                               1932158
-  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
+            2 fist_calc_energy_force
+            1 CP2K
