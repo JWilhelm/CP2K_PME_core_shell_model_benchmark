@@ -1,0 +1,123 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE ENERGY
+&END GLOBAL
+
+&FORCE_EVAL
+  METHOD FIST
+  STRESS_TENSOR NONE
+  &MM
+    &FORCEFIELD
+      IGNORE_MISSING_CRITICAL_PARAMS yes
+      &BEND
+        ATOMS HW04 O08 HW04
+        K [rad^-2kcalmol] 110.0
+        KIND Harmonic
+        THETA0 [deg] 104.52
+      &END BEND
+      &BOND
+        ATOMS HW04 O08
+        K [eV] 6.203713 [angstrom^-1] 2.22003
+        KIND Morse
+        R0 [angstrom] 0.92
+      &END BOND
+      &CHARGE
+        ATOM HW04
+        CHARGE 0.4
+      &END CHARGE
+      &NONBONDED
+        &BUCKMORSE
+          A1 0.0
+          A2 0.0
+          ATOMS HW04 O2
+          B1 [angstrom] 0.25
+          B2 0.0
+          BETA 0.0
+          C 0.0
+          D 0.0
+          F0 [angstrom^-1*eV] 1247.88
+          R0 0.0
+          RCUT [angstrom] 12.0
+        &END BUCKMORSE
+        &BUCKMORSE
+          A1 0.0
+          A2 0.0
+          ATOMS HW04 O08
+          B1 [angstrom] 0.25
+          B2 0.0
+          BETA 0.0
+          C 0.0
+          D 0.0
+          F0 [angstrom^-1*eV] 1585.08
+          R0 0.0
+          RCUT [angstrom] 12.0
+        &END BUCKMORSE
+        &LENNARD-JONES
+          ATOMS O08 O08
+          EPSILON [eV] 0.0113
+          RCUT [angstrom] 12.0
+          SIGMA [angstrom] 3.1262
+        &END LENNARD-JONES
+      &END NONBONDED
+      &SHELL O08
+        CORE_CHARGE 1.25
+        K2_SPRING [angstrom^-2*eV] 74.92
+        SHELL_CHARGE -2.05
+      &END SHELL
+      &SPLINE
+        EMAX_ACCURACY [hartree] 0.02
+        EMAX_SPLINE [hartree] 1.0E4
+        EPS_SPLINE [hartree] 1.0E-7
+        R0_NB [angstrom] 0.1
+      &END SPLINE
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        ALPHA [angstrom^-1] 0.35
+        EWALD_ACCURACY 1.0E-12
+        EWALD_TYPE pme
+        EPSILON 1.0E-12
+        NS_MAX 35
+        &RS_GRID
+          DISTRIBUTION_TYPE replicated
+        &END RS_GRID
+      &END EWALD
+    &END POISSON
+  &END MM
+  &PRINT
+    &FORCES ON
+      NDIGITS 10
+    &END FORCES
+    &GRID_INFORMATION ON
+    &END GRID_INFORMATION
+    &STRESS_TENSOR ON
+    &END STRESS_TENSOR
+  &END PRINT
+  &SUBSYS
+    &CELL
+      A 25.0000000000 0.0000000000 0.0000000000
+      B 0.0000000000 25.0000000000 0.0000000000
+      C 0.0000000000 0.0000000000 25.0000000000
+    &END CELL
+    &COORD
+      O08 1.2362365716 0.1820777694 0.3407169090 H2O 1
+      HW04 1.1411392104 0.9428913391 0.7176085609 H2O 1
+      HW04 1.3326606960 0.3448413644 -0.5644487012 H2O 1
+      O08 1.2181106572 3.3570956775 0.1043964410 H2O 2
+      HW04 0.4719412231 3.8680467250 0.0724005653 H2O 2
+      HW04 1.9698146404 3.9262632188 0.1937108820 H2O 2
+    &END COORD
+    &CORE_COORD
+      O08 1.2342437530 0.1840078390 0.3433524248 1
+      O08 1.2182726631 3.3534541753 0.1082969938 4
+    &END CORE_COORD
+    &SHELL_COORD
+      O08 1.2541719390 0.1647071426 0.3169972669 1
+      O08 1.2166526046 3.3898691972 0.0692914661 4
+    &END SHELL_COORD
+    &TOPOLOGY
+      CONN_FILE_FORMAT generate
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL

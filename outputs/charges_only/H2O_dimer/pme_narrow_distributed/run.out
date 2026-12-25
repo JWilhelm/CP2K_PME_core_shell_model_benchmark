@@ -1,0 +1,429 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 18:49:52.939
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1800805
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      e10e6d6
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-25 18:45:00
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                        /tmp/user_build_pme_before
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             450033520     450033520     450040640     450037080
+ MEMORY| Buffers                657764        657764        657764        657764
+ MEMORY| Cached               29062632      29062632      29062632      29062632
+ MEMORY| Slab                 16978564      16978564      16978564      16978564
+ MEMORY| SReclaimable          8316672       8316672       8316672       8316672
+ MEMORY| MemLikelyFree       481870096     481870096     481877216     481873656
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                                PME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              1.2000
+ EWALD| Real Space Cutoff [          ANGSTROM]                            4.1198
+ EWALD| Max small-grid points (input)                                         35
+ EWALD| Gaussian tolerance (input)                                    0.1000E-11
+
+ GENERATE|  Preliminary Number of Bonds generated:                             4
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                         4
+ GENERATE|  Preliminary Number of Bends generated:                             2
+ GENERATE|  Number of Bends generated:                                         2
+ GENERATE|  Number of UB generated:                                            2
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ *** WARNING in atoms_input.F:326 :: Overwriting shell coordinates. Active ***
+ *** coordinates READ from &SHELL_COORD section.                           ***
+
+
+ *** WARNING in atoms_input.F:377 :: Overwriting cores coordinates. Active ***
+ *** coordinates READ from &CORE_COORD section.                            ***
+
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ FORCEFIELD| Missing Spline_Non_Bond_En(     HW04,     HW04)                    
+
+ FORCEFIELD| WARNING: Ignoring missing critical FF parameters! CP2K GOES!
+ FORCEFIELD| Critical parameters are: Bonds, Bends and Charges
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     79.8
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                      1795117
+ PW_GRID|   Bounds   1            -96      95                Points:         192
+ PW_GRID|   Bounds   2            -96      95                Points:         192
+ PW_GRID|   Bounds   3            -96      95                Points:         192
+ PW_GRID| Volume element (a.u.^3)  0.1490E-01     Volume (a.u.^3)    105442.7279
+ PW_GRID| Grid span                                                    HALFSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                           897558.5      897676      897441
+ PW_GRID|   G-Rays                               14166.5       14167       14166
+ PW_GRID|   Real Space Points                  3538944.0     3538944     3538944
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Cutoff [a.u.]                                                     79.8
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -22      22                Points:          45
+ PW_GRID|   Bounds   2            -22      22                Points:          45
+ PW_GRID|   Bounds   3            -22      22                Points:          45
+ PW_GRID| Volume element (a.u.^3)  0.1490E-01     Volume (a.u.^3)      1357.5333
+ PW_GRID| Grid span                                                    HALFSPACE
+ EWALD| Gaussian tolerance (effective)                                0.1000E-11
+ EWALD| Small box grid                                            45    45    45
+ EWALD| Full box grid                                            192   192   192
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -96      95                Points:         192
+ RS_GRID|   Bounds   2            -96      95                Points:         192
+ RS_GRID|   Bounds   3            -96      95                Points:         192
+ RS_GRID| Real space distribution over                                  2 groups
+ RS_GRID| Real space distribution along direction                              3
+ RS_GRID| Border size                                                         23
+ RS_GRID|   Distribution                         Average         Max         Min
+ RS_GRID|   Planes                                 142.0         142         142
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.691809522490504
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x                 y                 z                 |f|
+ FORCES|      1  0.0000000000E+00  0.0000000000E+00  0.0000000000E+00   0.0000000000E+00
+ FORCES|      2 -2.6727135142E-04  3.6177242078E-02 -5.6163236485E-03   3.6611574258E-02
+ FORCES|      3 -1.0561735706E-02  4.6983085850E-03  9.2523236319E-02   9.3242552644E-02
+ FORCES|      4  0.0000000000E+00  0.0000000000E+00  0.0000000000E+00   0.0000000000E+00
+ FORCES|      5  5.9838487603E-02 -3.9267036246E-02  3.9197684823E-03   7.1679211206E-02
+ FORCES|      6 -9.5463498722E-02 -7.0799090720E-02 -1.0003569796E-02   1.1927221908E-01
+ FORCES| Sum    -4.6454018176E-02 -6.9190576304E-02  8.0823111357E-02
+ FORCES| Total atomic force                                             1.1609344074E-01
+
+ FORCES| Core particle forces [hartree/bohr]
+ FORCES|   Atom     x                 y                 z                 |f|
+ FORCES|      1  2.0320611085E-02 -7.0360029448E-04 -9.9769991125E-02   1.0182079069E-01
+ FORCES|      4  3.0096996436E-02  1.1429125153E-01 -1.3748800597E-02   1.1898465821E-01
+ FORCES| Sum     5.0417607521E-02  1.1358765124E-01 -1.1351879172E-01
+ FORCES| Total core particle force                                      1.6831697994E-01
+
+ FORCES| Shell particle forces [hartree/bohr]
+ FORCES|   Atom     x                 y                 z                 |f|
+ FORCES|      1 -8.3189973824E-03 -8.0470198245E-02  1.6435179440E-02   8.2551642299E-02
+ FORCES|      4  4.3554080374E-03  3.6073123310E-02  1.6260500926E-02   3.9807583384E-02
+ FORCES| Sum    -3.9635893450E-03 -4.4397074936E-02  3.2695680366E-02
+ FORCES| Total shell particle force                                     5.5279452040E-02
+
+ FORCES| Grand total force [hartree/bohr]                               9.7945062160E-15
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x       -7.96090775807E+02  -1.53848205217E+02  -2.58969363732E+00
+ STRESS|      y       -1.53848205217E+02   3.54794540837E+02  -2.13037929819E+01
+ STRESS|      z       -2.58969363732E+00  -2.13037929819E+01  -6.36180159507E+02
+ STRESS| 1/3 Trace                                            -3.59158798159E+02
+ STRESS| Determinant                                           1.95088106431E+08
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues  -8.16460619700E+02  -6.36448585857E+02   3.75432811081E+02
+ STRESS|      x           0.990976533607     -0.032107335001     -0.130133119844
+ STRESS|      y           0.130707879497      0.016494695602      0.991283700690
+ STRESS|      z           0.029680971659      0.999348309678     -0.020542537944
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                             20     0.000     0.000     0.655     0.692
+ 2d_local                             5     0.000     0.000     0.466     0.479
+ 2d_l_bw_o_192_192_96                 4     0.419     0.432     0.419     0.432
+ 1d_local                             5     0.000     0.000     0.179     0.201
+ 1d_l_bw_o_192_14166                  4     0.068     0.135     0.068     0.135
+ 2d_l_fw_o_192_192_96                 1     0.047     0.047     0.047     0.047
+ 1d_l_fw_o_192_14166                  1     0.011     0.021     0.011     0.021
+ 3d_local                             2     0.000     0.000     0.005     0.007
+ 3d_l_bw_i_45_45_45                   2     0.005     0.007     0.005     0.007
+ register_2d_local                    2     0.000     0.000     0.003     0.003
+ register_3d_local                    4     0.000     0.000     0.003     0.003
+ register_2d_l_fw_o_192_192_96        1     0.002     0.002     0.002     0.002
+ register_3d_l_fw_i_45_45_45          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_192_192_96        1     0.001     0.001     0.001     0.001
+ register_3d_l_bw_i_45_45_45          1     0.001     0.001     0.001     0.001
+ register_1d_local                    2     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_192_14166         1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_192_14166         1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_45_45_45          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_45_45_45          1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  4         160         160
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 739
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                2
+ MP_Allreduce           64                   5877.
+ MP_Sync                 1
+ MP_Alltoall             5               87037440.
+ MP_Wait                24
+ MP_ISend               16               10469376.
+ MP_IRecv               16               10469376.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ F. Devynck, M. Iannuzzi, M. Krack.
+ Phys. Rev. B 85, 184103 (2012).
+ Frenkel pair recombinations in UO2: Importance of explicit description of 
+ polarizability in core-shell molecular dynamics simulations.
+ https://doi.org/10.1103/PhysRevB.85.184103
+
+ K. Yamada, K. Kurosaki, M. Uno, S. Yamanaka.
+ J. Alloys Compd. 307, 10-16 (2000).
+ Evaluation of thermal properties of uranium dioxide by molecular dynamics.
+ https://doi.org/10.1016/S0925-8388(00)00806-9
+
+ T. Darden, D. York, L. Pedersen.
+ J. Chem. Phys. 98, 10089-10092 (1993).
+ Particle mesh Ewald: An N log(N) method for Ewald sums in large systems.
+ https://doi.org/10.1063/1.464397
+
+ P. J. Mitchell, D. Fincham.
+ J. Phys. Condens. Matter 5, 1031 (1993).
+ Shell model simulations by adiabatic dynamics.
+ https://doi.org/10.1088/0953-8984/5/8/006
+
+ B. G. Dick, A. W. Overhauser.
+ Phys. Rev. 112, 90 (1958).
+ Theory of the Dielectric Constants of Alkali Halide Crystals.
+ https://doi.org/10.1103/PhysRev.112.90
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.016    0.018    1.980    1.980
+ fist_calc_energy_force               1  2.0    0.000    0.000    1.791    1.791
+ pme_evaluate                         1  3.0    0.007    0.011    1.787    1.790
+ fft_wrap_pw1pw2                      5  4.4    0.000    0.000    1.210    1.225
+ fft_wrap_pw1pw2_80                   5  5.4    0.014    0.015    1.210    1.225
+ fft3d_ps                             5  6.4    0.787    0.820    1.001    1.008
+ transfer_pw2rs                       3  4.0    0.000    0.000    0.403    0.421
+ transfer_pw2rs_80                    3  5.0    0.212    0.213    0.403    0.421
+ pw_poisson_solve                     1  4.0    0.000    0.000    0.410    0.411
+ x_to_yz                              4  7.2    0.104    0.104    0.181    0.207
+ fist_create_force_env                1  2.0    0.000    0.000    0.171    0.171
+ fist_init                            1  3.0    0.000    0.000    0.171    0.171
+ fist_init_subsys                     1  4.0    0.005    0.006    0.162    0.162
+ ewald_pw_init                        1  5.0    0.000    0.000    0.156    0.156
+ pw_grid_create_extended              2  6.0    0.000    0.000    0.155    0.156
+ pw_grid_setup_internal               2  7.0    0.008    0.008    0.147    0.147
+ mp_waitany                          16  6.0    0.100    0.122    0.100    0.122
+ pw_grid_sort                         2  8.0    0.068    0.068    0.117    0.117
+ mp_alltoall_z22v                     5  8.4    0.087    0.114    0.087    0.114
+ pw_scatter_p                         4  6.2    0.102    0.105    0.102    0.105
+ rs_grid_zero                         4  5.5    0.079    0.087    0.079    0.087
+ pw_copy_from_array                   4  6.2    0.071    0.076    0.071    0.076
+ pw_poisson_set                       3  5.3    0.016    0.017    0.057    0.057
+ transfer_rs2pw                       1  4.0    0.000    0.000    0.049    0.050
+ transfer_rs2pw_80                    1  5.0    0.033    0.033    0.049    0.050
+ sort_shells                          2  9.0    0.049    0.049    0.049    0.049
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 2
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 18:49:55.262
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1800805
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

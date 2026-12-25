@@ -1,0 +1,177 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE ENERGY_FORCE
+&END GLOBAL
+
+&FORCE_EVAL
+  METHOD FIST
+  STRESS_TENSOR ANALYTICAL
+  &MM
+    &NEIGHBOR_LISTS
+      GEO_CHECK F
+    &END NEIGHBOR_LISTS
+    &FORCEFIELD
+      &CHARGE
+        ATOM Oc
+        CHARGE 1.186267
+      &END CHARGE
+      &CHARGE
+        ATOM Os
+        CHARGE -3.186267
+      &END CHARGE
+      &CHARGE
+        ATOM Uc
+        CHARGE -2.84
+      &END CHARGE
+      &CHARGE
+        ATOM Us
+        CHARGE 6.84
+      &END CHARGE
+      &BOND
+        ATOMS Oc Os
+        K [eV*angstrom^-2] 70.824
+        KIND HARMONIC
+        R0 0.0
+      &END BOND
+      &BOND
+        ATOMS Uc Us
+        K [eV*angstrom^-2] 171.556
+        KIND HARMONIC
+        R0 0.0
+      &END BOND
+      &NONBONDED
+        &LENNARD-JONES
+          ATOMS Oc Oc
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Oc Os
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Oc Uc
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Oc Us
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Os Uc
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Uc Uc
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS Uc Us
+          EPSILON 0.0
+          RCUT [angstrom] 10.4
+          SIGMA 1.0
+        &END LENNARD-JONES
+        &BUCK4RANGES
+          A [eV] 20908.03
+          ATOMS Os Os
+          B [angstrom^-1] 1/0.129629
+          C [eV*angstrom^6] 229.04
+          R1 [angstrom] 1.17
+          R2 [angstrom] 1.62
+          R3 [angstrom] 2.84
+          RCUT [angstrom] 10.4
+        &END BUCK4RANGES
+        &WILLIAMS
+          A [eV] 844.41
+          ATOMS Os Us
+          B [angstrom^-1] 1/0.425243
+          C [eV*angstrom^6] 0.0
+          RCUT [angstrom] 10.4
+        &END WILLIAMS
+        &WILLIAMS
+          A [eV] 0.0
+          ATOMS Us Us
+          B [angstrom^-1] 0.0
+          C [eV*angstrom^6] 0.0
+          RCUT [angstrom] 10.4
+        &END WILLIAMS
+      &END NONBONDED
+      &SPLINE
+        EMAX_SPLINE [hartree] 1.0E3
+        EPS_SPLINE [hartree] 1.0E-7
+        R0_NB [angstrom] 0.3
+      &END SPLINE
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        ALPHA [angstrom^-1] 0.35
+        EWALD_ACCURACY 1.0E-12
+        EWALD_TYPE ewald
+        GMAX 57
+        &RS_GRID
+          DISTRIBUTION_TYPE replicated
+        &END RS_GRID
+      &END EWALD
+    &END POISSON
+  &END MM
+  &PRINT
+    &FORCES ON
+      NDIGITS 10
+    &END FORCES
+    &GRID_INFORMATION ON
+    &END GRID_INFORMATION
+    &STRESS_TENSOR ON
+    &END STRESS_TENSOR
+  &END PRINT
+  &SUBSYS
+    &CELL
+      A 30.0000000000 0.0000000000 0.0000000000
+      B 0.0000000000 30.0000000000 0.0000000000
+      C 0.0000000000 0.0000000000 30.0000000000
+    &END CELL
+    &COORD
+      Oc 0.0313103529 0.0345647430 0.0396655684
+      Os 0.0512385389 0.0152640466 0.0133104105
+      Uc 4.9735272548 -0.0336531846 0.0068476243
+      Us 4.9838306759 -0.0399457927 0.0300504516
+    &END COORD
+    &KIND Oc
+      ELEMENT O
+    &END KIND
+    &KIND Os
+      ELEMENT O
+    &END KIND
+    &KIND Uc
+      ELEMENT U
+    &END KIND
+    &KIND Us
+      ELEMENT U
+    &END KIND
+    &TOPOLOGY
+      CONN_FILE_FORMAT generate
+      EXCLUDE_EI 1-2
+      EXCLUDE_VDW 1-2
+      &GENERATE
+        BONDLENGTH_MAX [angstrom] 0.2
+        &BOND ADD
+          ATOMS 1 2
+        &END BOND
+        &BOND ADD
+          ATOMS 3 4
+        &END BOND
+      &END GENERATE
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL

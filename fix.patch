@@ -1,0 +1,246 @@
+diff --git a/src/pme.F b/src/pme.F
+index fc5122c..9688b6c 100644
+--- a/src/pme.F
++++ b/src/pme.F
+@@ -110,8 +110,8 @@ CONTAINS
+ 
+       CHARACTER(LEN=*), PARAMETER                        :: routineN = 'pme_evaluate'
+ 
+-      INTEGER                                            :: handle, i, ipart, j, npart, nshell, p1, &
+-                                                            p2
++      INTEGER                                            :: handle, i, iatom, ipart, j, npart, &
++                                                            nshell, p1, p2
+       LOGICAL                                            :: is1_core, is2_core
+       REAL(KIND=dp)                                      :: alpha, dvols, fat1, ffa
+       REAL(KIND=dp), DIMENSION(3)                        :: fat
+@@ -222,15 +222,15 @@ CONTAINS
+       IF (PRESENT(shell_particle_set)) THEN
+          ipart = 0
+          DO
+-            CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p1, rpot, ipart)
+-            CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p2, rpot, ipart)
++            CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p1, rden, ipart)
++            CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p2, rden, ipart)
+             IF (p1 == 0 .AND. p2 == 0) EXIT
+             ! calculate function on small boxes (we use double packing in FFT)
+             CALL get_patch(dg, shell_particle_set, exp_igr, box, p1, p2, grid_b, grid_s, &
+                            rhos1, rhos2, is1_shell=.TRUE., is2_shell=.TRUE., charges=charges)
+             ! add boxes to real space grid (big box)
+-            CALL dg_sum_patch(rpot, rhos1, exp_igr%shell_centre(:, p1))
+-            IF (p2 /= 0) CALL dg_sum_patch(rpot, rhos2, exp_igr%shell_centre(:, p2))
++            CALL dg_sum_patch(rden, rhos1, exp_igr%shell_centre(:, p1))
++            IF (p2 /= 0) CALL dg_sum_patch(rden, rhos2, exp_igr%shell_centre(:, p2))
+          END DO
+       END IF
+ 
+@@ -258,21 +258,50 @@ CONTAINS
+             CALL set_list(particle_set, npart, exp_igr%centre, p1, rden, ipart, exp_igr%core_centre)
+             CALL set_list(particle_set, npart, exp_igr%centre, p2, rden, ipart, exp_igr%core_centre)
+             IF (p1 == 0 .AND. p2 == 0) EXIT
++            is1_core = (particle_set(p1)%shell_index /= 0)
++            IF (p2 /= 0) THEN
++               is2_core = (particle_set(p2)%shell_index /= 0)
++            ELSE
++               is2_core = .FALSE.
++            END IF
+             ! integrate box and potential
+-            CALL get_patch(dg, particle_set, exp_igr, box, p1, p2, grid_b, grid_s, &
+-                           rhos1, rhos2, charges=charges)
+-            ! add boxes to real space grid (big box)
+-            CALL dg_sum_patch_force_1d(rpot, rhos1, exp_igr%centre(:, p1), fat1)
+-            IF (atprop%energy) THEN
+-               atprop%atener(p1) = atprop%atener(p1) + 0.5_dp*fat1*dvols
++            CALL get_patch_again(dg, particle_set, exp_igr, p1, p2, rhos1, rhos2, &
++                                 is1_core=is1_core, is2_core=is2_core, charges=charges)
++            IF (is1_core) THEN
++               CALL dg_sum_patch_force_1d(rpot, rhos1, &
++                                          exp_igr%core_centre(:, particle_set(p1)%shell_index), fat1)
++            ELSE
++               CALL dg_sum_patch_force_1d(rpot, rhos1, exp_igr%centre(:, p1), fat1)
+             END IF
++            atprop%atener(p1) = atprop%atener(p1) + 0.5_dp*fat1*dvols
+             IF (p2 /= 0) THEN
+-               CALL dg_sum_patch_force_1d(rpot, rhos2, exp_igr%centre(:, p2), fat1)
+-               IF (atprop%energy) THEN
+-                  atprop%atener(p2) = atprop%atener(p2) + 0.5_dp*fat1*dvols
++               IF (is2_core) THEN
++                  CALL dg_sum_patch_force_1d(rpot, rhos2, &
++                                             exp_igr%core_centre(:, particle_set(p2)%shell_index), fat1)
++               ELSE
++                  CALL dg_sum_patch_force_1d(rpot, rhos2, exp_igr%centre(:, p2), fat1)
+                END IF
++               atprop%atener(p2) = atprop%atener(p2) + 0.5_dp*fat1*dvols
+             END IF
+          END DO
++         IF (PRESENT(shell_particle_set)) THEN
++            ipart = 0
++            DO
++               CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p1, rden, ipart)
++               CALL set_list(shell_particle_set, nshell, exp_igr%shell_centre, p2, rden, ipart)
++               IF (p1 == 0 .AND. p2 == 0) EXIT
++               CALL get_patch_again(dg, shell_particle_set, exp_igr, p1, p2, rhos1, rhos2, &
++                                    is1_shell=.TRUE., is2_shell=.TRUE., charges=charges)
++               iatom = shell_particle_set(p1)%atom_index
++               CALL dg_sum_patch_force_1d(rpot, rhos1, exp_igr%shell_centre(:, p1), fat1)
++               atprop%atener(iatom) = atprop%atener(iatom) + 0.5_dp*fat1*dvols
++               IF (p2 /= 0) THEN
++                  iatom = shell_particle_set(p2)%atom_index
++                  CALL dg_sum_patch_force_1d(rpot, rhos2, exp_igr%shell_centre(:, p2), fat1)
++                  atprop%atener(iatom) = atprop%atener(iatom) + 0.5_dp*fat1*dvols
++               END IF
++            END DO
++         END IF
+          CALL rs_grid_release(rpot)
+          DEALLOCATE (rpot)
+       END IF
+@@ -312,6 +341,7 @@ CONTAINS
+       ! initialize the forces
+       IF (PRESENT(fg_coulomb)) THEN
+          fg_coulomb = 0.0_dp
++         IF (PRESENT(fgcore_coulomb)) fgcore_coulomb = 0.0_dp
+          dvols = rhos1%pw_grid%dvol
+ 
+          ipart = 0
+@@ -350,7 +380,7 @@ CONTAINS
+                fg_coulomb(3, p1) = fg_coulomb(3, p1) - fat(3)*dvols
+             END IF
+             IF (p2 /= 0 .AND. is2_core) THEN
+-               CALL dg_sum_patch_force_3d(drpot, rhos1, &
++               CALL dg_sum_patch_force_3d(drpot, rhos2, &
+                                           exp_igr%core_centre(:, particle_set(p2)%shell_index), fat)
+                fgcore_coulomb(1, particle_set(p2)%shell_index) = &
+                   fgcore_coulomb(1, particle_set(p2)%shell_index) - fat(1)*dvols
+diff --git a/src/pme_tools.F b/src/pme_tools.F
+index 0bdf3ea..3e6d14e 100644
+--- a/src/pme_tools.F
++++ b/src/pme_tools.F
+@@ -82,6 +82,7 @@ CONTAINS
+                IF (part(ipart)%shell_index /= 0 .AND. PRESENT(core_center)) THEN
+                   IF (in_slice(core_center(:, part(ipart)%shell_index), lb, ub)) THEN
+                      p1 = ipart
++                     EXIT
+                   END IF
+                ELSE
+                   IF (in_slice(center(:, ipart), lb, ub)) THEN
+diff --git a/tests/Fist/regtest-7-1/TEST_FILES.toml b/tests/Fist/regtest-7-1/TEST_FILES.toml
+index 1331c21..28c4930 100644
+--- a/tests/Fist/regtest-7-1/TEST_FILES.toml
++++ b/tests/Fist/regtest-7-1/TEST_FILES.toml
+@@ -67,4 +67,6 @@
+ "UO2-2x2x2-coord-3.inp"          = [{matcher = "M011", tol = 1.0E-14, ref = -77.461096471996257}]
+ "UO2-2x2x2-coord-scaled-1.inp"   = [{matcher = "M011", tol = 4e-14, ref = -77.461096482422832}]
+ "uo2_rhombo_spme.inp"            = [{matcher = "M011", tol = 1.0E-14, ref = -2.420650985604885}]
++# Core-shell model with PME: grid distributed over the MPI ranks, forces, atomic energies
++"uo2_shell_pme.inp"              = [{matcher = "M011", tol = 1.0E-12, ref = -29.606918234268875}]
+ #EOF
+diff --git a/tests/Fist/regtest-7-1/uo2_shell_pme.inp b/tests/Fist/regtest-7-1/uo2_shell_pme.inp
+new file mode 100644
+index 0000000..e72de9b
+--- /dev/null
++++ b/tests/Fist/regtest-7-1/uo2_shell_pme.inp
+@@ -0,0 +1,105 @@
++&GLOBAL
++  PRINT_LEVEL LOW
++  PROJECT uo2_shell_pme
++  RUN_TYPE MD
++&END GLOBAL
++
++&MOTION
++  &MD
++    ENSEMBLE NVE
++    STEPS 10
++    TIMESTEP 1.0
++  &END MD
++&END MOTION
++
++&FORCE_EVAL
++  METHOD FIST
++  &MM
++    &FORCEFIELD
++      &NONBONDED
++        &BUCK4RANGES
++          A [eV] 20908.03
++          ATOMS O O
++          B [angstrom^-1] 1/0.129629
++          C [eV*angstrom^6] 229.04
++          R1 [angstrom] 1.17
++          R2 [angstrom] 1.62
++          R3 [angstrom] 2.84
++          RCUT [angstrom] 10.4
++        &END BUCK4RANGES
++        &WILLIAMS
++          A [eV] 844.41
++          ATOMS O U
++          B [angstrom^-1] 1/0.425243
++          C [eV*angstrom^6] 0.0
++          RCUT [angstrom] 10.4
++        &END WILLIAMS
++        &WILLIAMS
++          A [eV] 0.0
++          ATOMS U U
++          B [angstrom^-1] 0.0
++          C [eV*angstrom^6] 0.0
++          RCUT [angstrom] 10.4
++        &END WILLIAMS
++      &END NONBONDED
++      &SHELL O
++        CORE_CHARGE +1.186267
++        MASS_FRACTION 0.1
++        SHELL_CHARGE -3.186267
++        SPRING [eV*angstrom^-2] 70.824
++      &END SHELL
++      &SHELL U
++        CORE_CHARGE -2.84
++        MASS_FRACTION 0.01
++        SHELL_CHARGE +6.84
++        SPRING [eV*angstrom^-2] 171.556
++      &END SHELL
++      &SPLINE
++        EMAX_SPLINE [hartree] 1.0E3
++        EPS_SPLINE [hartree] 1.0E-7
++        R0_NB [angstrom] 0.3
++      &END SPLINE
++    &END FORCEFIELD
++    &POISSON
++      &EWALD
++        ALPHA [angstrom^-1] 1.2
++        EWALD_TYPE PME
++        NS_MAX 25
++        &RS_GRID
++          DISTRIBUTION_TYPE DISTRIBUTED
++        &END RS_GRID
++      &END EWALD
++    &END POISSON
++  &END MM
++  &PROPERTIES
++    &ATOMIC
++      ENERGY T
++    &END ATOMIC
++  &END PROPERTIES
++  &SUBSYS
++    &CELL
++      ABC 5.468 5.468 5.468
++      MULTIPLE_UNIT_CELL 1 1 2
++    &END CELL
++    &COORD
++      SCALED
++      U 0.01 0.02 0.00
++      U 0.00 0.50 0.50
++      U 0.50 0.01 0.48
++      U 0.50 0.50 0.00
++      O 0.27 0.25 0.24
++      O 0.25 0.25 0.75
++      O 0.25 0.75 0.25
++      O 0.75 0.25 0.25
++      O 0.25 0.78 0.75
++      O 0.75 0.25 0.75
++      O 0.74 0.75 0.27
++      O 0.75 0.75 0.75
++    &END COORD
++    &TOPOLOGY
++      CONNECTIVITY OFF
++      DISABLE_EXCLUSION_LISTS
++      MULTIPLE_UNIT_CELL 1 1 2
++    &END TOPOLOGY
++  &END SUBSYS
++&END FORCE_EVAL

@@ -1,0 +1,1065 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 19:01:47.623
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1933615
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      e10e6d6
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-25 19:01:00
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                        /tmp/user_build_pme_before
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             380756504     380756504     380756504     380756504
+ MEMORY| Buffers                677344        677344        677344        677344
+ MEMORY| Cached               30671624      30671624      30671624      30671624
+ MEMORY| Slab                 17356108      17356108      17356108      17356108
+ MEMORY| SReclaimable          8484236       8484236       8484236       8484236
+ MEMORY| MemLikelyFree       414367140     414367140     414367140     414367140
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3500
+ EWALD| Real Space Cutoff [          ANGSTROM]                           14.1250
+ EWALD| G-space max. Miller index                         23        23        23
+
+ *** WARNING in cell_methods.F:547 :: CELL%CANONICALIZE AUTO keeps the     ***
+ *** general input cell orientation. The cell matrix is not a lower        ***
+ *** triangle and does not conform to the program convention that A lies   ***
+ *** along the X-axis and B is in the XY plane. Set CELL%CANONICALIZE TRUE ***
+ *** to explicitly transform the cell and supported cell-dependent input   ***
+ *** to the canonical internal frame.                                      ***
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ ADD| element (     1,     2) added.                            NEW size::     1
+ ADD| element (     3,     4) added.                            NEW size::     2
+ ADD| element (     5,     6) added.                            NEW size::     3
+ ADD| element (     7,     8) added.                            NEW size::     4
+ ADD| element (     9,    10) added.                            NEW size::     5
+ ADD| element (    11,    12) added.                            NEW size::     6
+ ADD| element (    13,    14) added.                            NEW size::     7
+ ADD| element (    15,    16) added.                            NEW size::     8
+ ADD| element (    17,    18) added.                            NEW size::     9
+ ADD| element (    19,    20) added.                            NEW size::    10
+ ADD| element (    21,    22) added.                            NEW size::    11
+ ADD| element (    23,    24) added.                            NEW size::    12
+ ADD| element (    25,    26) added.                            NEW size::    13
+ ADD| element (    27,    28) added.                            NEW size::    14
+ ADD| element (    29,    30) added.                            NEW size::    15
+ ADD| element (    31,    32) added.                            NEW size::    16
+ ADD| element (    33,    34) added.                            NEW size::    17
+ ADD| element (    35,    36) added.                            NEW size::    18
+ ADD| element (    37,    38) added.                            NEW size::    19
+ ADD| element (    39,    40) added.                            NEW size::    20
+ ADD| element (    41,    42) added.                            NEW size::    21
+ ADD| element (    43,    44) added.                            NEW size::    22
+ ADD| element (    45,    46) added.                            NEW size::    23
+ ADD| element (    47,    48) added.                            NEW size::    24
+ ADD| element (    49,    50) added.                            NEW size::    25
+ ADD| element (    51,    52) added.                            NEW size::    26
+ ADD| element (    53,    54) added.                            NEW size::    27
+ ADD| element (    55,    56) added.                            NEW size::    28
+ ADD| element (    57,    58) added.                            NEW size::    29
+ ADD| element (    59,    60) added.                            NEW size::    30
+ ADD| element (    61,    62) added.                            NEW size::    31
+ ADD| element (    63,    64) added.                            NEW size::    32
+ ADD| element (    65,    66) added.                            NEW size::    33
+ ADD| element (    67,    68) added.                            NEW size::    34
+ ADD| element (    69,    70) added.                            NEW size::    35
+ ADD| element (    71,    72) added.                            NEW size::    36
+ ADD| element (    73,    74) added.                            NEW size::    37
+ ADD| element (    75,    76) added.                            NEW size::    38
+ ADD| element (    77,    78) added.                            NEW size::    39
+ ADD| element (    79,    80) added.                            NEW size::    40
+ ADD| element (    81,    82) added.                            NEW size::    41
+ ADD| element (    83,    84) added.                            NEW size::    42
+ ADD| element (    85,    86) added.                            NEW size::    43
+ ADD| element (    87,    88) added.                            NEW size::    44
+ ADD| element (    89,    90) added.                            NEW size::    45
+ ADD| element (    91,    92) added.                            NEW size::    46
+ ADD| element (    93,    94) added.                            NEW size::    47
+ ADD| element (    95,    96) added.                            NEW size::    48
+ ADD| element (    97,    98) added.                            NEW size::    49
+ ADD| element (    99,   100) added.                            NEW size::    50
+ ADD| element (   101,   102) added.                            NEW size::    51
+ ADD| element (   103,   104) added.                            NEW size::    52
+ ADD| element (   105,   106) added.                            NEW size::    53
+ ADD| element (   107,   108) added.                            NEW size::    54
+ ADD| element (   109,   110) added.                            NEW size::    55
+ ADD| element (   111,   112) added.                            NEW size::    56
+ ADD| element (   113,   114) added.                            NEW size::    57
+ ADD| element (   115,   116) added.                            NEW size::    58
+ ADD| element (   117,   118) added.                            NEW size::    59
+ ADD| element (   119,   120) added.                            NEW size::    60
+ ADD| element (   121,   122) added.                            NEW size::    61
+ ADD| element (   123,   124) added.                            NEW size::    62
+ ADD| element (   125,   126) added.                            NEW size::    63
+ ADD| element (   127,   128) added.                            NEW size::    64
+ ADD| element (   129,   130) added.                            NEW size::    65
+ ADD| element (   131,   132) added.                            NEW size::    66
+ ADD| element (   133,   134) added.                            NEW size::    67
+ ADD| element (   135,   136) added.                            NEW size::    68
+ ADD| element (   137,   138) added.                            NEW size::    69
+ ADD| element (   139,   140) added.                            NEW size::    70
+ ADD| element (   141,   142) added.                            NEW size::    71
+ ADD| element (   143,   144) added.                            NEW size::    72
+ ADD| element (   145,   146) added.                            NEW size::    73
+ ADD| element (   147,   148) added.                            NEW size::    74
+ ADD| element (   149,   150) added.                            NEW size::    75
+ ADD| element (   151,   152) added.                            NEW size::    76
+ ADD| element (   153,   154) added.                            NEW size::    77
+ ADD| element (   155,   156) added.                            NEW size::    78
+ ADD| element (   157,   158) added.                            NEW size::    79
+ ADD| element (   159,   160) added.                            NEW size::    80
+ ADD| element (   161,   162) added.                            NEW size::    81
+ ADD| element (   163,   164) added.                            NEW size::    82
+ ADD| element (   165,   166) added.                            NEW size::    83
+ ADD| element (   167,   168) added.                            NEW size::    84
+ ADD| element (   169,   170) added.                            NEW size::    85
+ ADD| element (   171,   172) added.                            NEW size::    86
+ ADD| element (   173,   174) added.                            NEW size::    87
+ ADD| element (   175,   176) added.                            NEW size::    88
+ ADD| element (   177,   178) added.                            NEW size::    89
+ ADD| element (   179,   180) added.                            NEW size::    90
+ ADD| element (   181,   182) added.                            NEW size::    91
+ ADD| element (   183,   184) added.                            NEW size::    92
+ ADD| element (   185,   186) added.                            NEW size::    93
+ ADD| element (   187,   188) added.                            NEW size::    94
+ ADD| element (   189,   190) added.                            NEW size::    95
+ ADD| element (   191,   192) added.                            NEW size::    96
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                        96
+ GENERATE|  Preliminary Number of Bends generated:                             0
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 10 splines for NONBONDED14 interactions 
+              Due to 4 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 10 splines for NONBONDED interactions 
+              Due to 4 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10
+ SPLINE_INFO| Number of unique splines computed:            4
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 1 ***
+ *** and 2 is only 0.038 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 3 ***
+ *** and 4 is only 0.026 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 5 ***
+ *** and 6 is only 0.050 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 7 ***
+ *** and 8 is only 0.053 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 9 ***
+ *** and 10 is only 0.063 angstrom and thus smaller than the threshold of  ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 11 and 12 is only 0.032 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 13 and 14 is only 0.049 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 15 and 16 is only 0.040 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 17 and 18 is only 0.049 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 19 and 20 is only 0.036 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 21 and 22 is only 0.032 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 23 and 24 is only 0.021 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 25 and 26 is only 0.020 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 27 and 28 is only 0.054 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 29 and 30 is only 0.038 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 31 and 32 is only 0.034 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 33 and 34 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 35 and 36 is only 0.032 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 37 and 38 is only 0.029 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 39 and 40 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 41 and 42 is only 0.061 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 43 and 44 is only 0.051 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 45 and 46 is only 0.044 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 47 and 48 is only 0.020 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 49 and 50 is only 0.031 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 51 and 52 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 53 and 54 is only 0.038 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 55 and 56 is only 0.023 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 57 and 58 is only 0.041 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 59 and 60 is only 0.045 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 61 and 62 is only 0.046 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 63 and 64 is only 0.042 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 65 and 66 is only 0.046 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 67 and 68 is only 0.033 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 69 and 70 is only 0.055 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 71 and 72 is only 0.025 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 73 and 74 is only 0.011 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 75 and 76 is only 0.033 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 77 and 78 is only 0.048 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 79 and 80 is only 0.053 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 81 and 82 is only 0.022 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 83 and 84 is only 0.031 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 85 and 86 is only 0.046 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 87 and 88 is only 0.048 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 89 and 90 is only 0.045 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 91 and 92 is only 0.028 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 93 and 94 is only 0.052 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 95 and 96 is only 0.031 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 97 and 98 is only 0.045 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms   ***
+ *** 99 and 100 is only 0.041 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                     ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 101 and 102 is only 0.045 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 103 and 104 is only 0.052 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 105 and 106 is only 0.041 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 107 and 108 is only 0.035 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 109 and 110 is only 0.041 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 111 and 112 is only 0.056 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 113 and 114 is only 0.055 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 115 and 116 is only 0.037 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 117 and 118 is only 0.041 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 119 and 120 is only 0.020 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 121 and 122 is only 0.044 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 123 and 124 is only 0.029 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 125 and 126 is only 0.062 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 127 and 128 is only 0.032 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 129 and 130 is only 0.051 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 131 and 132 is only 0.040 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 133 and 134 is only 0.038 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 135 and 136 is only 0.046 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 137 and 138 is only 0.044 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 139 and 140 is only 0.037 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 141 and 142 is only 0.051 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 143 and 144 is only 0.051 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 145 and 146 is only 0.028 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 147 and 148 is only 0.032 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 149 and 150 is only 0.036 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 151 and 152 is only 0.032 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 153 and 154 is only 0.040 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 155 and 156 is only 0.045 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 157 and 158 is only 0.033 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 159 and 160 is only 0.026 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 161 and 162 is only 0.048 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 163 and 164 is only 0.055 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 165 and 166 is only 0.064 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 167 and 168 is only 0.033 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 169 and 170 is only 0.016 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 171 and 172 is only 0.047 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 173 and 174 is only 0.042 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 175 and 176 is only 0.043 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 177 and 178 is only 0.031 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 179 and 180 is only 0.035 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 181 and 182 is only 0.047 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 183 and 184 is only 0.057 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 185 and 186 is only 0.050 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 187 and 188 is only 0.039 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 189 and 190 is only 0.042 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 191 and 192 is only 0.039 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.6
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2785
+ PW_GRID|   Bounds   1            -11      11                Points:          23
+ PW_GRID|   Bounds   2            -11      11                Points:          23
+ PW_GRID|   Bounds   3            -11      11                Points:          23
+ PW_GRID| Volume element (a.u.^3)  0.7262         Volume (a.u.^3)      8835.8266
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.176881343051662
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x                 y                 z                 |f|
+ FORCES|      1  5.0900823674E-02 -5.5328833333E-02 -1.1413636451E-01   1.3667217475E-01
+ FORCES|      2 -4.0084645664E-02  4.9547294943E-02  1.4216012458E-01   1.5579221507E-01
+ FORCES|      3 -9.9816212385E-03  2.7777068958E-02  3.0951850547E-02   4.2769327499E-02
+ FORCES|      4  6.4487841317E-02 -4.4092083778E-02 -1.7052351269E-04   7.8120564564E-02
+ FORCES|      5  1.0577490713E-01 -1.1185371126E-01 -8.3728200844E-02   1.7524267550E-01
+ FORCES|      6 -1.1841875142E-01  1.8728772220E-01  9.8669109211E-02   2.4255985795E-01
+ FORCES|      7 -3.6495268069E-03  1.1849075222E-01 -1.4412915953E-01   1.8661884158E-01
+ FORCES|      8 -2.0088297805E-03 -1.6163243072E-01  1.8100341816E-01   2.4267532928E-01
+ FORCES|      9  6.5294694612E-02  5.3130604253E-02  7.7351408822E-02   1.1432190822E-01
+ FORCES|     10 -6.6458145632E-02 -6.2645344420E-02 -1.0021493625E-01   1.3558819176E-01
+ FORCES|     11  1.8956954661E-03  2.9010424840E-02 -1.8239788460E-02   3.4320377238E-02
+ FORCES|     12 -2.5570358680E-02 -3.9866351245E-02  2.4725781515E-02   5.3427834282E-02
+ FORCES|     13  4.8020542340E-02 -2.9237606876E-02 -3.3359728355E-02   6.5373401459E-02
+ FORCES|     14 -6.6486143695E-02  5.7132579812E-02  2.3703082251E-02   9.0809553945E-02
+ FORCES|     15  7.8184968544E-03  4.0610043572E-02 -4.3179715170E-02   5.9789567101E-02
+ FORCES|     16  2.7110150274E-04 -5.0064362411E-02  4.6453482349E-02   6.8296704913E-02
+ FORCES|     17 -3.0390081348E-02  1.7911609755E-02  3.6392503910E-02   5.0683302469E-02
+ FORCES|     18  1.5726358018E-02  1.1274619495E-02 -5.0407040390E-02   5.3993565377E-02
+ FORCES|     19  1.1899468200E-02  4.4454810993E-02  4.8802065037E-02   6.7078082231E-02
+ FORCES|     20 -1.5435221217E-02 -6.8155660530E-02 -4.6113723869E-02   8.3725238998E-02
+ FORCES|     21 -3.3021592313E-02  1.0937346985E-02  6.0812859184E-02   7.0058939188E-02
+ FORCES|     22  5.3454730846E-02 -2.9496586471E-03 -9.2673887264E-02   1.0702596936E-01
+ FORCES|     23  1.6276127491E-02 -2.4793491069E-02 -1.2196099998E-02   3.2068276858E-02
+ FORCES|     24 -2.2282339087E-02  3.6809496132E-02  8.7977978602E-03   4.3918593874E-02
+ FORCES|     25 -4.3489626944E-02 -1.5674332075E-02  6.1567602349E-02   7.6990921522E-02
+ FORCES|     26  8.3556704491E-02  8.2563868555E-03 -9.6790308098E-02   1.2813373690E-01
+ FORCES|     27 -7.9938708888E-02 -9.1875865907E-02 -6.8402166744E-02   1.3967901893E-01
+ FORCES|     28  7.4854900419E-02  1.2734872660E-01  6.6752502905E-02   1.6210136004E-01
+ FORCES|     29  8.8294274608E-02 -9.6513126416E-02  3.5464134617E-02   1.3552994999E-01
+ FORCES|     30 -1.2329588036E-01  1.1587501938E-01 -4.7986528412E-02   1.7587382165E-01
+ FORCES|     31  6.1819379688E-02  5.3119560097E-02  8.6534358623E-02   1.1887606400E-01
+ FORCES|     32 -6.7211378218E-02 -5.7693212662E-02 -1.2382333310E-01   1.5224353506E-01
+ FORCES|     33  3.6312450277E-02  2.9971709499E-02 -1.1300431310E-02   4.8421040501E-02
+ FORCES|     34 -6.3602095139E-02 -3.3764575256E-02  1.5914712832E-02   7.3746533022E-02
+ FORCES|     35  4.2170285602E-02  2.8672511156E-02 -4.0324598968E-02   6.5011684840E-02
+ FORCES|     36 -4.7141132540E-02 -2.9616378029E-02  5.5551436301E-02   7.8647176045E-02
+ FORCES|     37 -5.8404558740E-03  1.8285294860E-02 -5.5107616967E-02   5.8355054457E-02
+ FORCES|     38  1.1590730500E-02 -2.5062974796E-02  6.7223865118E-02   7.2674244273E-02
+ FORCES|     39 -5.1286338522E-02  3.0545846733E-02  1.3017749808E-02   6.1096637237E-02
+ FORCES|     40  7.4667839091E-02 -3.5546161455E-02  3.9912438457E-03   8.2793392346E-02
+ FORCES|     41 -1.0136526137E-01  4.3366893687E-02  3.5246312990E-02   1.1574932510E-01
+ FORCES|     42  1.4785935410E-01 -5.2570229538E-02 -3.0013336305E-02   1.5977114253E-01
+ FORCES|     43  1.3478683899E-02  4.0553270629E-02  7.2202002448E-02   8.3900964451E-02
+ FORCES|     44  1.9482786265E-03 -4.3281320662E-02 -7.9897195226E-02   9.0888009731E-02
+ FORCES|     45  2.8700642729E-03  6.0578009109E-02 -2.5371766778E-02   6.5739326175E-02
+ FORCES|     46 -4.9223408081E-03 -7.4483942480E-02  4.8149880754E-02   8.8828475969E-02
+ FORCES|     47  1.3965507306E-02  6.6120698814E-03 -4.0552753667E-03   1.5974984217E-02
+ FORCES|     48 -4.4671710489E-02 -2.8401132920E-03  1.0859736950E-02   4.6060415197E-02
+ FORCES|     49  8.8566971996E-02  3.5626793032E-02  1.4406413740E-01   1.7282318303E-01
+ FORCES|     50 -1.1903395767E-01 -3.0118466589E-02 -1.9261614964E-01   2.2842326110E-01
+ FORCES|     51  7.1667740265E-02 -1.0153261781E-01  9.3248825806E-02   1.5537207274E-01
+ FORCES|     52 -1.2876735125E-01  1.2067004539E-01 -9.2207141007E-02   1.9910913454E-01
+ FORCES|     53 -1.2435340121E-01  1.1417480824E-01  4.5616951400E-02   1.7487298672E-01
+ FORCES|     54  1.4231491986E-01 -1.6915177354E-01 -1.6228175030E-02   2.2165110551E-01
+ FORCES|     55 -3.8740865209E-03  3.6565878435E-02  9.3648693058E-02   1.0060889485E-01
+ FORCES|     56 -2.5064519532E-02 -5.8153801322E-02 -1.2573472170E-01   1.4078108889E-01
+ FORCES|     57  9.3754156004E-03  4.9932823374E-02 -1.7872672159E-03   5.0836793682E-02
+ FORCES|     58  1.1326199545E-02 -5.8096988041E-02  2.8235272702E-03   5.9258038457E-02
+ FORCES|     59 -4.0737791944E-02  1.9550174983E-02  2.3391962830E-02   5.0881833295E-02
+ FORCES|     60  6.1430222621E-02 -1.3072219067E-02 -4.3775120386E-02   7.6555968594E-02
+ FORCES|     61 -4.7734781429E-02  4.6063219688E-02 -3.2604196582E-02   7.3915243360E-02
+ FORCES|     62  8.8827409484E-02 -4.7035950879E-02  2.0705214027E-02   1.0262258640E-01
+ FORCES|     63  3.3498883237E-02 -5.6994095903E-02 -1.1690159878E-03   6.6120108472E-02
+ FORCES|     64 -5.6581393846E-02  7.1459680796E-02 -1.1325188885E-02   9.1848788845E-02
+ FORCES|     65 -4.5775621413E-02  4.3871030435E-03  5.7121992554E-02   7.3331959078E-02
+ FORCES|     66  6.8396298928E-02 -2.5402693282E-02 -6.9322718704E-02   1.0064288282E-01
+ FORCES|     67  5.3429523915E-02 -2.6280714863E-03  4.4883922470E-02   6.9829702002E-02
+ FORCES|     68 -8.2879529947E-02  2.5960322256E-02 -7.5038528831E-02   1.1477689500E-01
+ FORCES|     69  7.0065234593E-02  2.5197993309E-02  5.2996745875E-02   9.1393276770E-02
+ FORCES|     70 -1.0479453572E-01 -4.6001913774E-02 -5.3223438525E-02   1.2621729357E-01
+ FORCES|     71  1.5059362531E-02  1.1659519842E-02 -9.7709025948E-03   2.1405591333E-02
+ FORCES|     72 -4.7995224199E-02 -2.7940451180E-02 -2.5513105416E-02   6.1115700978E-02
+ FORCES|     73 -4.8691188463E-02 -7.4629287431E-03 -3.3796505435E-02   5.9738856023E-02
+ FORCES|     74  8.0576674939E-02 -4.5629746566E-03  4.5529324845E-02   9.2662509694E-02
+ FORCES|     75 -6.7149813162E-02  2.0152532143E-02  1.0796129893E-01   1.2872786810E-01
+ FORCES|     76  7.8610902718E-02 -8.2169694402E-02 -1.3468462344E-01   1.7627104270E-01
+ FORCES|     77  3.8006005696E-02 -1.2874010265E-01  1.2724931196E-01   1.8496177414E-01
+ FORCES|     78 -6.4977973543E-02  1.6727567744E-01 -1.6807582028E-01   2.4587145151E-01
+ FORCES|     79 -1.0087444980E-01  1.1829846906E-02 -1.2418664966E-01   1.6043043307E-01
+ FORCES|     80  9.2529535939E-02 -2.3245796919E-02  1.6375335448E-01   1.8951845082E-01
+ FORCES|     81 -5.4376480127E-03 -2.1370369873E-02  3.7913491722E-02   4.3859931361E-02
+ FORCES|     82  7.6036095909E-03  2.9567952350E-02 -5.5763768881E-02   6.3574181904E-02
+ FORCES|     83 -2.4346017498E-02  1.6370834926E-04 -5.0395244601E-02   5.5968169944E-02
+ FORCES|     84  3.3201936623E-02  1.4824831241E-02  8.1560593155E-02   8.9298793791E-02
+ FORCES|     85  8.4675659637E-03  3.0316559004E-02 -5.1086805627E-02   6.0005459188E-02
+ FORCES|     86 -5.6694760754E-03 -2.5665578686E-02  5.6768522155E-02   6.2558212858E-02
+ FORCES|     87  1.1408874018E-02  2.3547266083E-03 -7.7244032562E-02   7.8117524988E-02
+ FORCES|     88 -3.8647723951E-03  1.3375087006E-02  1.0287631035E-01   1.0381408695E-01
+ FORCES|     89  3.4788150772E-02  2.7040529546E-02 -3.2188267993E-02   5.4566384053E-02
+ FORCES|     90 -3.8028919264E-02 -2.3154240383E-02  4.2861648461E-02   6.1801605618E-02
+ FORCES|     91  2.8586749812E-03  2.5061062528E-02  1.8177395465E-02   3.1090940539E-02
+ FORCES|     92 -5.0725531942E-03 -2.5689082106E-02 -1.0472370021E-02   2.8201600473E-02
+ FORCES|     93 -9.5364037446E-03  2.5033871845E-02 -5.9099953644E-02   6.4887920730E-02
+ FORCES|     94  1.9888204709E-02 -9.2391954121E-03  9.5262506372E-02   9.7754020576E-02
+ FORCES|     95 -2.6588537428E-02  1.0242018867E-02 -1.2756471866E-02   3.1218213393E-02
+ FORCES|     96  3.3273756654E-02 -4.2151115983E-04  9.6312538299E-03   3.4642193982E-02
+ FORCES|     97  9.7378621589E-02 -5.1840257829E-03 -1.1813226516E-01   1.5318192497E-01
+ FORCES|     98 -1.0564702618E-01  4.8436978331E-02  1.1454004356E-01   1.6317737769E-01
+ FORCES|     99  5.5514232552E-02  2.3475777912E-02 -1.4421452816E-01   1.5630346221E-01
+ FORCES|    100 -7.2995486406E-02 -5.4959850172E-02  1.9648391307E-01   2.1669068799E-01
+ FORCES|    101  6.7184741563E-02 -8.5836292604E-02 -1.0095485042E-01   1.4857166772E-01
+ FORCES|    102 -6.7553324394E-02  8.7524013030E-02  1.6399123452E-01   1.9778025557E-01
+ FORCES|    103  1.1440751063E-01 -8.6856735032E-02  9.5804673219E-02   1.7266066813E-01
+ FORCES|    104 -1.0773592371E-01  1.3203506358E-01 -8.1459849433E-02   1.8888089988E-01
+ FORCES|    105 -9.2207090634E-03  9.8004440831E-03  7.5005331043E-02   7.6202820582E-02
+ FORCES|    106  2.3667816248E-02 -3.2194815420E-03 -1.0333324195E-01   1.0605795340E-01
+ FORCES|    107 -2.9083862478E-02 -1.3062916884E-02  6.4460773610E-03   3.2527876775E-02
+ FORCES|    108  3.8526452881E-02  1.6466856819E-02 -1.4344296004E-03   4.1922577847E-02
+ FORCES|    109  3.7379686691E-02  4.4345981760E-02 -5.7751476114E-02   8.1847663795E-02
+ FORCES|    110 -6.3201206852E-02 -4.8474111886E-02  6.8390030581E-02   1.0498251451E-01
+ FORCES|    111  4.2455681101E-02 -5.9332105133E-02 -3.5317594718E-02   8.1056252405E-02
+ FORCES|    112 -7.0701523251E-02  6.3698711033E-02  1.3421189759E-02   9.6105980625E-02
+ FORCES|    113  2.3883269839E-02 -5.0863067016E-02  6.8425189690E-02   8.8540774497E-02
+ FORCES|    114 -1.2078072545E-02  6.5361295329E-02 -8.5686798751E-02   1.0844448462E-01
+ FORCES|    115 -3.0252559170E-02 -5.6211062410E-02  2.1564684962E-02   6.7379050981E-02
+ FORCES|    116  3.4167876688E-02  5.7811703617E-02 -1.6432862221E-02   6.9135199669E-02
+ FORCES|    117 -5.2243583372E-02  9.5581659033E-03 -1.6004610506E-02   5.5469794451E-02
+ FORCES|    118  6.5470809822E-02 -3.5002764834E-02  1.8199075676E-02   7.6438385908E-02
+ FORCES|    119  1.3018737079E-02  7.5695155177E-03 -3.2190215807E-02   3.5538641983E-02
+ FORCES|    120 -4.6462468796E-03 -2.8795124330E-03  3.2490223128E-02   3.2946832941E-02
+ FORCES|    121 -5.7691164722E-02  7.0448410941E-02  1.6038058231E-01   1.8442662572E-01
+ FORCES|    122  9.6442609438E-02 -6.7822880338E-02 -2.0707889831E-01   2.3829139753E-01
+ FORCES|    123  5.9134324554E-02 -3.0405530800E-02  1.6777834715E-02   6.8577404306E-02
+ FORCES|    124 -3.8939799979E-02  2.3461280223E-02 -3.1563529724E-02   5.5344341181E-02
+ FORCES|    125  1.4799858353E-01 -8.6181777561E-02  8.2575662728E-02   1.9013053302E-01
+ FORCES|    126 -1.9236921129E-01  6.7471594281E-02 -1.0689931303E-01   2.3018643013E-01
+ FORCES|    127  6.8740277881E-02 -4.8972989349E-02  1.0352939256E-01   1.3357362993E-01
+ FORCES|    128 -9.9880012067E-02  3.9240193747E-02 -1.1578761928E-01   1.5786887722E-01
+ FORCES|    129 -2.1490808558E-02 -6.9702534731E-03  5.2370207545E-02   5.7035760048E-02
+ FORCES|    130  7.8897450561E-03  8.8718384244E-03 -4.0320374376E-02   4.2032013798E-02
+ FORCES|    131  2.2777358350E-02 -2.1837551609E-03  1.0682952322E-02   2.5252768370E-02
+ FORCES|    132 -2.1523249815E-02 -4.8071809387E-03  5.1288816179E-03   2.2642100119E-02
+ FORCES|    133  2.0980007919E-02 -2.4086541479E-02 -1.7415645225E-03   3.1989924346E-02
+ FORCES|    134 -1.8066192776E-02  2.0893375331E-02  2.3543019418E-02   3.6293170397E-02
+ FORCES|    135 -3.0968681800E-02  5.6298706399E-02  1.6389366517E-03   6.4275109552E-02
+ FORCES|    136  4.0992735133E-02 -6.6892948021E-02  1.3950306135E-02   7.9684891102E-02
+ FORCES|    137 -1.8852096859E-02  3.3506586256E-02  7.8415606372E-02   8.7333270872E-02
+ FORCES|    138  7.3294022175E-03 -4.1813476774E-02 -9.0768230390E-02   1.0020458385E-01
+ FORCES|    139  5.3200936124E-02  3.4312425923E-02  2.6059679041E-02   6.8460127438E-02
+ FORCES|    140 -5.7476964432E-02 -5.4954390652E-02 -2.6441459775E-02   8.3801773772E-02
+ FORCES|    141  1.8589961879E-02 -2.7470757563E-02  6.8165377609E-02   7.5807307750E-02
+ FORCES|    142 -2.7070509490E-02  2.3955315654E-02 -7.1741258562E-02   8.0333541016E-02
+ FORCES|    143  5.8492431133E-02  5.2782253726E-02 -2.5322967884E-02   8.2756169018E-02
+ FORCES|    144 -7.8166386288E-02 -6.9402811092E-02  1.9156592696E-02   1.0627186446E-01
+ FORCES|    145 -5.7626674477E-03 -3.7240863423E-02  6.6755133626E-02   7.6657276954E-02
+ FORCES|    146  5.1704400716E-02  4.1233833563E-02 -7.2094510028E-02   9.7832471398E-02
+ FORCES|    147 -6.5004993161E-02  2.3946575307E-02  7.1976560156E-02   9.9898512585E-02
+ FORCES|    148  1.1945967300E-01 -1.7546047470E-02 -2.0107694529E-02   1.2240423455E-01
+ FORCES|    149  2.6164065407E-02 -7.4235624983E-02  6.1070980288E-02   9.9625051912E-02
+ FORCES|    150 -7.2312129858E-03  7.7408616831E-02 -7.2089996524E-02   1.0602524228E-01
+ FORCES|    151 -7.5823765681E-02  1.0445654671E-01 -5.5342326583E-02   1.4043926340E-01
+ FORCES|    152  9.7675033448E-02 -1.5581990257E-01  7.7400857168E-02   1.9952730862E-01
+ FORCES|    153 -3.3751734694E-03  3.9964616120E-02  3.2789091631E-02   5.1804313213E-02
+ FORCES|    154 -1.8100843920E-02 -3.9864021970E-02 -4.1396844809E-02   6.0253460966E-02
+ FORCES|    155 -6.2039976542E-02 -1.7508219055E-02  3.1061690552E-03   6.4537932334E-02
+ FORCES|    156  7.4780184785E-02  1.7091366625E-02 -1.1801888585E-02   7.7611052201E-02
+ FORCES|    157 -1.3861655345E-02 -3.3757923783E-02  4.1987121849E-02   5.5629680102E-02
+ FORCES|    158  2.8863583061E-02  3.9137349537E-02 -6.7517417641E-02   8.3207212673E-02
+ FORCES|    159 -1.6444255558E-02  1.5837210882E-02  1.2161770972E-02   2.5867730139E-02
+ FORCES|    160  4.1527970257E-02 -2.1871236854E-02 -8.1546091762E-03   4.7638440004E-02
+ FORCES|    161 -5.4381572196E-02  4.5468259165E-02  3.7401001446E-02   8.0147070409E-02
+ FORCES|    162  5.8378726199E-02 -6.2594012935E-02 -6.4100695172E-02   1.0693449046E-01
+ FORCES|    163  1.1867782752E-02 -4.7278010777E-02 -4.9967742671E-02   6.9805657923E-02
+ FORCES|    164 -1.5690255448E-02  5.1221559076E-02  6.6953876429E-02   8.5747616871E-02
+ FORCES|    165  7.2353162336E-02 -6.3193928212E-02  5.5495874146E-02   1.1094252886E-01
+ FORCES|    166 -9.7052670800E-02  8.1550532595E-02 -8.1445601173E-02   1.5067546657E-01
+ FORCES|    167  4.2881065363E-03 -3.3906782832E-02 -5.2749566815E-02   6.2853596388E-02
+ FORCES|    168 -1.3663642251E-02  1.9271558144E-02  6.7790910360E-02   7.1789244322E-02
+ FORCES|    169  5.3913128345E-02 -2.0059364716E-02  5.7440494466E-02   8.1292151683E-02
+ FORCES|    170 -6.7795083668E-02  3.1344306049E-02 -6.1416442487E-02   9.6698595124E-02
+ FORCES|    171 -1.1610109031E-01  1.6918738509E-02 -5.2775088739E-02   1.2865036679E-01
+ FORCES|    172  1.3608721770E-01 -4.4205492779E-02  5.9971607616E-03   1.4321250766E-01
+ FORCES|    173 -1.5323711618E-02 -7.6938327359E-02  3.3655150484E-02   8.5363877071E-02
+ FORCES|    174  3.3645529472E-02  7.7819645603E-02 -1.5634900296E-02   8.6211188384E-02
+ FORCES|    175  1.1033766344E-01 -1.0668897056E-01 -1.2948610760E-02   1.5402792907E-01
+ FORCES|    176 -1.5109746376E-01  1.3073148843E-01  2.5973998542E-02   2.0148402970E-01
+ FORCES|    177  1.1328537799E-02  3.3570077381E-02  1.4523145491E-02   3.8291090596E-02
+ FORCES|    178  4.1897631242E-04 -4.4833549110E-02 -1.1990274158E-03   4.4851536581E-02
+ FORCES|    179  1.3006823538E-03 -5.0646546678E-02 -6.2354445545E-03   5.1045521192E-02
+ FORCES|    180 -8.3656650583E-03  5.9330861364E-02  7.6695875994E-03   6.0406605897E-02
+ FORCES|    181  4.8979059700E-02 -4.7976179033E-02 -3.5746110063E-02   7.7320414047E-02
+ FORCES|    182 -4.9846294868E-02  5.8483455286E-02  6.4545624750E-02   1.0035489688E-01
+ FORCES|    183  6.2731218291E-02  3.7069337972E-02  3.8467585726E-02   8.2395975130E-02
+ FORCES|    184 -7.4423175433E-02 -3.5582307229E-02 -4.9399632787E-02   9.6152136475E-02
+ FORCES|    185  3.0484878774E-02  2.6347013175E-02 -3.8033792181E-02   5.5408142766E-02
+ FORCES|    186 -2.7620684180E-02 -2.3114551347E-02  6.0958897914E-02   7.0803756351E-02
+ FORCES|    187  1.0244543175E-02  6.2442934855E-03  5.3736036572E-02   5.5059090916E-02
+ FORCES|    188 -7.3474781223E-03  2.4023095338E-02 -6.4525831169E-02   6.9243609326E-02
+ FORCES|    189  3.1414763522E-02 -3.8993936628E-02  2.9664153621E-02   5.8201172419E-02
+ FORCES|    190 -3.3896580111E-02  6.3842232923E-02 -1.2626530344E-02   7.3377367876E-02
+ FORCES|    191 -1.5660674686E-02  1.1819549250E-02  3.3371365668E-02   3.8711839567E-02
+ FORCES|    192  1.4193309509E-02  7.5902579454E-03 -3.8799101275E-02   4.2005146235E-02
+ FORCES| Sum     6.4878658002E-15  4.7826326233E-15 -3.0184188482E-15
+ FORCES| Total atomic force                                             8.6067897496E-15
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x       -5.43509680139E+03   4.97065090507E+04   5.56083256586E+03
+ STRESS|      y        4.97065090507E+04  -9.18730170202E+02   9.92938275490E+02
+ STRESS|      z        5.56083256586E+03   9.92938275490E+02  -6.32497710472E+03
+ STRESS| 1/3 Trace                                            -4.22626802544E+03
+ STRESS| Determinant                                           1.61784558223E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues  -5.31730684446E+04  -6.47751375411E+03   4.69717781224E+04
+ STRESS|      x           0.723381807511     -0.007436073825      0.690408187501
+ STRESS|      y          -0.686755969670     -0.111022655210      0.718359386486
+ STRESS|      z          -0.071309176724      0.993790055714      0.085418537091
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 160
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Allreduce           34                   1459.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.006    0.006    0.193    0.193
+ build_fist_neighbor_lists            2  6.0    0.000    0.000    0.134    0.134
+ build_nonbonded_neighbor_lists       2  7.0    0.129    0.129    0.129    0.129
+ fist_create_force_env                1  2.0    0.000    0.000    0.119    0.119
+ fist_init                            1  3.0    0.000    0.000    0.119    0.119
+ topology_control                     1  4.0    0.000    0.000    0.106    0.106
+ connectivity_control                 1  5.0    0.000    0.000    0.104    0.104
+ topology_generate_bond               1  6.0    0.000    0.000    0.103    0.103
+ topology_generate_bond_3             1  7.0    0.000    0.000    0.100    0.100
+ fist_calc_energy_force               1  2.0    0.000    0.000    0.068    0.068
+ list_control                         1  3.0    0.000    0.000    0.034    0.034
+ force_nonbond                        1  3.0    0.028    0.028    0.028    0.028
+ force_field_control                  1  4.0    0.001    0.001    0.008    0.008
+ force_field_pack                     1  5.0    0.000    0.000    0.007    0.007
+ force_field_pack_splines             2  6.0    0.000    0.000    0.007    0.007
+ spline_nonbond_control               2  7.0    0.007    0.007    0.007    0.007
+ ewald_evaluate                       1  3.0    0.006    0.006    0.006    0.006
+ sort_neighbor_lists                  2  7.0    0.005    0.005    0.005    0.005
+ fist_init_subsys                     1  4.0    0.000    0.000    0.004    0.004
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 97
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 19:01:48.208
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1933615
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

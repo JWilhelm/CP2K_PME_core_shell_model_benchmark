@@ -1,0 +1,443 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 19:01:41.833
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1931724
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      e10e6d6
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-25 19:01:00
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                        /tmp/user_build_pme_before
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             389235356     389235356     389235356     389235356
+ MEMORY| Buffers                677192        677192        677192        677192
+ MEMORY| Cached               30654016      30654016      30654016      30654016
+ MEMORY| Slab                 17355556      17355556      17355556      17355556
+ MEMORY| SReclaimable          8482792       8482792       8482792       8482792
+ MEMORY| MemLikelyFree       422826940     422826940     422826940     422826940
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3500
+ EWALD| Real Space Cutoff [          ANGSTROM]                           14.1250
+ EWALD| G-space max. Miller index                         27        27        27
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ ADD| element (    13,    14) added.                            NEW size::     1
+ ADD| element (    15,    16) added.                            NEW size::     2
+ ADD| element (    17,    18) added.                            NEW size::     3
+ ADD| element (    19,    20) added.                            NEW size::     4
+ ADD| element (    21,    22) added.                            NEW size::     5
+ ADD| element (    23,    24) added.                            NEW size::     6
+ ADD| element (    25,    26) added.                            NEW size::     7
+ ADD| element (    27,    28) added.                            NEW size::     8
+ ADD| element (    29,    30) added.                            NEW size::     9
+ ADD| element (    31,    32) added.                            NEW size::    10
+ ADD| element (    33,    34) added.                            NEW size::    11
+ ADD| element (    35,    36) added.                            NEW size::    12
+ ADD| element (    37,    38) added.                            NEW size::    13
+ ADD| element (    39,    40) added.                            NEW size::    14
+ ADD| element (    41,    42) added.                            NEW size::    15
+ ADD| element (    43,    44) added.                            NEW size::    16
+ ADD| element (    45,    46) added.                            NEW size::    17
+ ADD| element (    47,    48) added.                            NEW size::    18
+ GENERATE|  Achieved consistency in connectivity generation.
+ GENERATE|  Number of Bonds generated:                                        18
+ GENERATE|  Preliminary Number of Bends generated:                             0
+ GENERATE|  Preliminary Number of Torsions generated:                          0
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED14 interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            4
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 13 and 14 is only 0.020 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 15 and 16 is only 0.054 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 17 and 18 is only 0.038 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 19 and 20 is only 0.034 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 21 and 22 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 23 and 24 is only 0.032 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 25 and 26 is only 0.029 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 27 and 28 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 29 and 30 is only 0.061 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 31 and 32 is only 0.051 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 33 and 34 is only 0.044 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 35 and 36 is only 0.020 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 37 and 38 is only 0.031 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 39 and 40 is only 0.043 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 41 and 42 is only 0.038 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 43 and 44 is only 0.023 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 45 and 46 is only 0.041 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 47 and 48 is only 0.045 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                      5.1
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                          523
+ PW_GRID|   Bounds   1            -13      13                Points:          27
+ PW_GRID|   Bounds   2            -13      13                Points:          27
+ PW_GRID|   Bounds   3            -13      13                Points:          27
+ PW_GRID| Volume element (a.u.^3)  0.9873E-01     Volume (a.u.^3)      1943.3548
+ PW_GRID| Grid span                                                    HALFSPACE
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]          -33.511132642271065
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x                 y                 z                 |f|
+ FORCES|      1 -1.5098435098E-02 -3.3924325472E-02 -9.8198086534E-02   1.0498422167E-01
+ FORCES|      2  1.9293071106E-02  5.0358022600E-02  9.2444802727E-02   1.0702427101E-01
+ FORCES|      3 -1.5858104997E-02  2.2755306481E-02 -8.7174587525E-02   9.1480556280E-02
+ FORCES|      4  1.2443978968E-02 -1.0996854455E-02  1.0881918149E-01   1.1007905196E-01
+ FORCES|      5  1.4307349009E-03  4.1770328334E-03  5.7166813214E-02   5.7337066010E-02
+ FORCES|      6 -1.6956923497E-02 -2.4747831152E-02 -9.4129193104E-02   9.8794217420E-02
+ FORCES|      7 -5.1023184851E-03 -4.4013778015E-03  1.1918692271E-01   1.1937725212E-01
+ FORCES|      8 -1.7087597203E-02  1.2058127287E-02 -6.9744437449E-02   7.2812574236E-02
+ FORCES|      9 -1.5301895789E-03  1.1625460396E-02  1.2336208262E-01   1.2391810294E-01
+ FORCES|     10  1.9607295689E-03 -1.1370358763E-02 -8.8582440883E-02   8.9330724567E-02
+ FORCES|     11 -2.3441836737E-03 -1.9442795121E-02  8.9490718499E-02   9.1608439440E-02
+ FORCES|     12  7.4109794350E-03 -1.3994480027E-03 -1.5052760524E-01   1.5071642582E-01
+ FORCES|     13 -4.2972873604E-03 -1.2290465019E-04 -2.9079117670E-03   5.1901575174E-03
+ FORCES|     14  1.9534429179E-01 -6.4301616923E-02  1.4134767160E-02   2.0614044221E-01
+ FORCES|     15  5.7838727819E-04  3.1645955663E-04 -6.6209615961E-03   6.6537065574E-03
+ FORCES|     16 -1.3537089158E-01 -9.4552582226E-02  6.1616016810E-02   1.7624415627E-01
+ FORCES|     17  1.9749374049E-03 -7.6983514908E-03 -4.3006760532E-03   9.0366369820E-03
+ FORCES|     18 -5.0978504980E-02  2.0725338676E-01  3.0123995081E-02   2.1554635087E-01
+ FORCES|     19  3.4909624501E-03  1.9386084696E-03  4.6194139659E-03   6.1060631355E-03
+ FORCES|     20 -2.7095929634E-03  2.8274591650E-02 -2.7566250380E-02   3.9581467722E-02
+ FORCES|     21 -1.6907701456E-03  3.9635098059E-03 -2.2452512925E-03   4.8589368213E-03
+ FORCES|     22 -1.0274480738E-02 -2.1499576966E-02 -1.0189072166E-02   2.5915515734E-02
+ FORCES|     23  3.9871224315E-03  1.6649781119E-03 -1.4492694439E-03   4.5573763634E-03
+ FORCES|     24 -2.3682129767E-04 -2.3597251877E-02  4.4150707735E-03   2.4007899334E-02
+ FORCES|     25 -2.0625475117E-03  9.8061776670E-04 -1.0998428797E-03   2.5348309219E-03
+ FORCES|     26  1.3311007161E-01  4.4264693719E-02  9.6449741768E-03   1.4060824940E-01
+ FORCES|     27 -5.3865115777E-03  3.6734471828E-03  5.1467483011E-03   8.3064877811E-03
+ FORCES|     28  3.9100018372E-03 -1.4418832645E-01 -4.8884830503E-03   1.4432414512E-01
+ FORCES|     29 -3.3262536463E-04  2.3570892435E-03  5.7072785360E-03   6.1838125475E-03
+ FORCES|     30 -1.2234890110E-01  7.3624538109E-02 -2.6523746937E-02   1.4523544802E-01
+ FORCES|     31  1.8330114617E-03  7.7411562410E-04  3.2000679582E-04   2.0153387725E-03
+ FORCES|     32  3.8863725334E-02  1.5294714396E-01  9.4331550780E-04   1.5781035402E-01
+ FORCES|     33  2.2337380870E-03  6.7408178149E-03 -4.8152738090E-03   8.5799226402E-03
+ FORCES|     34 -1.4532550550E-01 -7.6810249680E-02  9.3059510061E-03   1.6463874917E-01
+ FORCES|     35 -3.9693074191E-03  9.9592641012E-04 -8.5222277167E-04   4.1801380904E-03
+ FORCES|     36  1.2340712880E-01 -9.6290260076E-02 -1.5607027697E-02   1.5730452294E-01
+ FORCES|     37  3.3670441692E-03  1.0167702591E-04  4.8985861914E-03   5.9450375381E-03
+ FORCES|     38  2.5188151436E-02  1.2536454197E-02 -2.2058303727E-02   3.5751565279E-02
+ FORCES|     39  1.3537005576E-03 -5.1240231692E-03  4.0266670923E-03   6.6559872679E-03
+ FORCES|     40 -2.4011409475E-02  9.2850166171E-03 -1.6174045007E-02   3.0403273680E-02
+ FORCES|     41 -4.4397974111E-03  3.6229930019E-03  2.6298373311E-04   5.7364657924E-03
+ FORCES|     42  3.3236114419E-03 -1.0661683544E-03  1.0858617272E-02   1.1405817684E-02
+ FORCES|     43 -3.0340176962E-03  4.1176312371E-04  4.7446589958E-03   5.6468222246E-03
+ FORCES|     44  1.1499278686E-01  1.0376768433E-01 -8.7444332296E-03   1.5513716013E-01
+ FORCES|     45  5.0263691871E-03  2.3406811658E-03  3.8891113888E-03   6.7726186161E-03
+ FORCES|     46 -1.7730885463E-01  5.6873394473E-02 -2.3041877619E-02   1.8762713304E-01
+ FORCES|     47 -3.2888331904E-03  6.6917021676E-03  4.9960381717E-03   8.9752826734E-03
+ FORCES|     48  6.6519876360E-02 -1.8484093725E-01 -2.6837220463E-03   1.9646442019E-01
+ FORCES| Sum     1.1241008124E-15 -7.7715611724E-16 -7.3812483903E-16
+ FORCES| Total atomic force                                             1.5531910845E-15
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x       -1.49029263908E+05  -4.00146348914E+03  -6.51492173864E+03
+ STRESS|      y       -4.00146348914E+03  -1.23156271947E+05  -1.34958171341E+04
+ STRESS|      z       -6.51492173864E+03  -1.34958171341E+04   8.58144147959E+04
+ STRESS| 1/3 Trace                                            -6.21237070197E+04
+ STRESS| Determinant                                           1.60532154413E+15
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues  -1.49944820811E+05  -1.23274088716E+05   8.68477884677E+04
+ STRESS|      x           0.985491821306     -0.167645244781     -0.026475310045
+ STRESS|      y           0.165703434410      0.984122184081     -0.063607378696
+ STRESS|      z           0.036718414517      0.058297501678      0.997623756400
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 149
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Allreduce           34                    292.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ P. P. Ewald.
+ Ann. Phys. 369, 253-287 (1921).
+ Die Berechnung optischer und elektrostatischer Gitterpotentiale.
+ https://doi.org/10.1002/andp.19213690304
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.005    0.005    0.062    0.062
+ fist_create_force_env                1  2.0    0.000    0.000    0.038    0.038
+ fist_init                            1  3.0    0.000    0.000    0.038    0.038
+ build_fist_neighbor_lists            2  6.0    0.000    0.000    0.029    0.029
+ build_nonbonded_neighbor_lists       2  7.0    0.027    0.027    0.028    0.028
+ topology_control                     1  4.0    0.000    0.000    0.023    0.023
+ connectivity_control                 1  5.0    0.000    0.000    0.022    0.022
+ topology_generate_bond               1  6.0    0.000    0.000    0.022    0.022
+ topology_generate_bond_3             1  7.0    0.000    0.000    0.021    0.021
+ fist_calc_energy_force               1  2.0    0.000    0.000    0.018    0.018
+ force_field_control                  1  4.0    0.000    0.000    0.014    0.014
+ force_field_pack                     1  5.0    0.000    0.000    0.014    0.014
+ force_field_pack_splines             2  6.0    0.000    0.000    0.014    0.014
+ spline_nonbond_control               2  7.0    0.014    0.014    0.014    0.014
+ list_control                         1  3.0    0.000    0.000    0.009    0.009
+ force_nonbond                        1  3.0    0.008    0.008    0.008    0.008
+ sort_neighbor_lists                  2  7.0    0.002    0.002    0.002    0.002
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 18
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 19:01:42.171
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1931724
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
